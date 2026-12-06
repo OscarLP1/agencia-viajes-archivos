@@ -178,14 +178,14 @@ public class Admin extends javax.swing.JFrame {
         txtDestino.setPreferredSize(new java.awt.Dimension(50, 20));
         jPanel1.add(txtDestino, new org.netbeans.lib.awtextra.AbsoluteConstraints(82, 70, 93, -1));
 
-        jLabel4.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(37, 99, 235));
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Fecha Salida");
         jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 550, -1));
 
-        jLabel6.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(37, 99, 235));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Fecha LLegada");
         jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 550, -1));
@@ -314,8 +314,8 @@ public class Admin extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel16.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel16.setFont(new java.awt.Font("Myanmar Text", 1, 36)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(37, 99, 235));
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel16.setText("Administrador de Vuelos");
         jLabel16.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);

@@ -83,8 +83,8 @@ public class PagoDeBoletos extends javax.swing.JPanel {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel5.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(37, 99, 235));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Pago de Boletos");
         jLabel5.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -156,33 +156,33 @@ public class PagoDeBoletos extends javax.swing.JPanel {
         jPanel5.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel11.setFont(new java.awt.Font("Myanmar Text", 1, 18)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("Información de Boleto");
         jPanel5.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 17, 279, -1));
 
-        jLabel12.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel12.setText("Fecha de pago:");
         jPanel5.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, -1, -1));
 
-        txtFecha.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtFecha.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jPanel5.add(txtFecha, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 160, -1));
 
-        jLabel13.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel13.setText("Precio total:");
         jPanel5.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, -1, -1));
 
-        jLabel15.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel15.setText("Estado:");
         jPanel5.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, -1, -1));
 
-        txtPrecio.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtPrecio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jPanel5.add(txtPrecio, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 100, 180, -1));
 
-        txtEstado.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtEstado.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jPanel5.add(txtEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 130, 160, -1));
 
-        btnMostrarVuelos.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        btnMostrarVuelos.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         btnMostrarVuelos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (19).png"))); // NOI18N
         btnMostrarVuelos.setBorder(null);
         btnMostrarVuelos.setBorderPainted(false);
@@ -195,7 +195,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
         });
         jPanel5.add(btnMostrarVuelos, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 270, 190, 50));
 
-        btnPagarBoleto.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        btnPagarBoleto.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         btnPagarBoleto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (20).png"))); // NOI18N
         btnPagarBoleto.setBorder(null);
         btnPagarBoleto.setBorderPainted(false);
@@ -208,7 +208,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
         });
         jPanel5.add(btnPagarBoleto, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 330, 170, 50));
 
-        jButton1.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (21).png"))); // NOI18N
         jButton1.setBorder(null);
         jButton1.setBorderPainted(false);
@@ -221,25 +221,25 @@ public class PagoDeBoletos extends javax.swing.JPanel {
         });
         jPanel5.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 380, 240, 70));
 
-        jLabel16.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel16.setText("Id reservación:");
         jPanel5.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, -1, -1));
 
-        txtIdReservacion.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtIdReservacion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jPanel5.add(txtIdReservacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 160, 160, -1));
 
-        jLabel17.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel17.setText("Enviado al correo:");
         jPanel5.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, -1, -1));
 
-        txtEnviadoCorreo.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtEnviadoCorreo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jPanel5.add(txtEnviadoCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 190, 110, 20));
 
-        jLabel18.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel18.setText("Enviado al aeropuerto:");
         jPanel5.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, -1, -1));
 
-        txtEnviadoAeropuerto.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtEnviadoAeropuerto.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jPanel5.add(txtEnviadoAeropuerto, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 220, 100, 20));
 
         jPanel3.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(613, 6, 300, 479));
@@ -248,13 +248,13 @@ public class PagoDeBoletos extends javax.swing.JPanel {
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel6.setFont(new java.awt.Font("Myanmar Text", 1, 24)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(37, 99, 235));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Lista de Reservas");
 
-        jLabel7.setFont(new java.awt.Font("Myanmar Text", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(37, 99, 235));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("Lista de Vuelos");
 
@@ -538,7 +538,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
            tblReservas.setModel(tabla);
            tblReservas.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblReservas.getTableHeader().setOpaque(false);
-           tblReservas.getTableHeader().setBackground(new Color(32,136,206));
+           tblReservas.getTableHeader().setBackground(new Color(37,99,235));
            tblReservas.getTableHeader().setForeground(new Color(255,255,255));
            tblReservas.setRowHeight(30);
            tblReservas.setShowVerticalLines(false);
@@ -546,7 +546,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
            //decoración de la segunda tabla para los vuelos
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
-           tblVuelos.getTableHeader().setBackground(new Color(32,136,206));
+           tblVuelos.getTableHeader().setBackground(new Color(37,99,235));
            tblVuelos.getTableHeader().setForeground(new Color(255,255,255));
            tblVuelos.setRowHeight(30);
            tblVuelos.setShowVerticalLines(false);

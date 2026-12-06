@@ -111,8 +111,8 @@ public class ConsultaAsientos extends javax.swing.JFrame {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel10.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel10.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(37, 99, 235));
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel10.setText("Consultar Asientos");
         jLabel10.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -152,29 +152,29 @@ public class ConsultaAsientos extends javax.swing.JFrame {
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Myanmar Text", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Información");
 
-        jLabel3.setFont(new java.awt.Font("Myanmar Text", 1, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setText("Id:");
 
-        jLabel4.setFont(new java.awt.Font("Myanmar Text", 1, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel4.setText("Tipo Asiento:");
 
-        jLabel5.setFont(new java.awt.Font("Myanmar Text", 1, 18)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel5.setText("Estado:");
 
-        jLabel9.setFont(new java.awt.Font("Myanmar Text", 1, 18)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel9.setText("Precio:");
 
-        txtAsiento.setFont(new java.awt.Font("Myanmar Text", 0, 18)); // NOI18N
+        txtAsiento.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
-        txtTipoAsiento.setFont(new java.awt.Font("Myanmar Text", 0, 18)); // NOI18N
+        txtTipoAsiento.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
-        txtEstado.setFont(new java.awt.Font("Myanmar Text", 0, 18)); // NOI18N
+        txtEstado.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
-        txtPrecio.setFont(new java.awt.Font("Myanmar Text", 0, 18)); // NOI18N
+        txtPrecio.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);

@@ -57,7 +57,7 @@ public class Login extends javax.swing.JPanel {
             }
         });
 
-        btnIngresar.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        btnIngresar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnIngresar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (4).png"))); // NOI18N
         btnIngresar.setBorder(javax.swing.BorderFactory.createCompoundBorder());
         btnIngresar.setContentAreaFilled(false);
@@ -74,8 +74,8 @@ public class Login extends javax.swing.JPanel {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(37, 99, 235));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Iniciar Sesión");
 
@@ -97,7 +97,7 @@ public class Login extends javax.swing.JPanel {
         jPanel3.setForeground(new java.awt.Color(91, 132, 214));
 
         txtUsuario.setBackground(new java.awt.Color(232, 232, 232));
-        txtUsuario.setFont(new java.awt.Font("Myanmar Text", 0, 22)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 22)); // NOI18N
         txtUsuario.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtUsuario.setToolTipText("");
         txtUsuario.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
@@ -112,7 +112,7 @@ public class Login extends javax.swing.JPanel {
         jLabel2.setOpaque(true);
 
         pwdContraseña.setBackground(new java.awt.Color(232, 232, 232));
-        pwdContraseña.setFont(new java.awt.Font("Myanmar Text", 0, 22)); // NOI18N
+        pwdContraseña.setFont(new java.awt.Font("Segoe UI", 0, 22)); // NOI18N
         pwdContraseña.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         pwdContraseña.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
 

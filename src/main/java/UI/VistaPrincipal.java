@@ -110,7 +110,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtNoTieneCuenta.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        txtNoTieneCuenta.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         txtNoTieneCuenta.setText("¿Aún no estas registrado? Dale click aquí");
         txtNoTieneCuenta.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -118,7 +118,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
             }
         });
 
-        txtTieneCuenta.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        txtTieneCuenta.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         txtTieneCuenta.setText("¿Ya tienes una cuenta? Dale click aquí");
         txtTieneCuenta.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -150,7 +150,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel7.setFont(new java.awt.Font("Myanmar Text", 1, 36)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("Maracaibo Agency");

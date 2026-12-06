@@ -71,8 +71,8 @@ public class SeleccionarTarjeta extends javax.swing.JFrame {
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 470, 370));
 
-        jLabel5.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(37, 99, 235));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Selección de Tarjeta");
         jLabel5.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -204,7 +204,7 @@ public class SeleccionarTarjeta extends javax.swing.JFrame {
            }
            tblTarjetas.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
            tblTarjetas.getTableHeader().setOpaque(false);
-           tblTarjetas.getTableHeader().setBackground(new Color(32,136,206));
+           tblTarjetas.getTableHeader().setBackground(new Color(37,99,235));
            tblTarjetas.getTableHeader().setForeground(new Color(255,255,255));
            tblTarjetas.setRowHeight(30);
            tblTarjetas.setAutoResizeMode(AUTO_RESIZE_ALL_COLUMNS);

@@ -67,16 +67,16 @@ public class BusquedaPorTarifa extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Myanmar Text", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(37, 99, 235));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Busqueda por Tarifa");
         jLabel1.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
 
-        jLabel3.setFont(new java.awt.Font("Myanmar Text", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setText("Precio Mínimo:");
 
-        jLabel2.setFont(new java.awt.Font("Myanmar Text", 0, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setText("Precio Máximo:");
 
         btnConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (13).png"))); // NOI18N

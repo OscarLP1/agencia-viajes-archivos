@@ -65,8 +65,8 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Myanmar Text", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(37, 99, 235));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Busqueda por Horario");
         jLabel1.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -87,8 +87,8 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel4.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(37, 99, 235));
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Fecha Salida");
         jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 460, -1));
@@ -96,7 +96,7 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
         jLabel20.setText("Día:");
         jPanel3.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, 20));
 
-        cmbDia.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        cmbDia.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         cmbDia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31" }));
         jPanel3.add(cmbDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 40, -1, -1));
         cmbDia.getAccessibleContext().setAccessibleParent(cmbDia);
@@ -104,19 +104,19 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
         jLabel21.setText("Mes:");
         jPanel3.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 40, -1, 20));
 
-        cmbMes.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        cmbMes.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" }));
         jPanel3.add(cmbMes, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 40, -1, -1));
 
         jLabel22.setText("Año:");
         jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 40, -1, 20));
 
-        cmbAño.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        cmbAño.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         cmbAño.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "2023", "2024", "2025", "2026" }));
         jPanel3.add(cmbAño, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 40, -1, -1));
 
-        jLabel5.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(37, 99, 235));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Fecha Llegada");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 460, -1));
@@ -124,21 +124,21 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
         jLabel23.setText("Día:");
         jPanel3.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, 20));
 
-        cmbDia1.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        cmbDia1.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         cmbDia1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31" }));
         jPanel3.add(cmbDia1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 180, -1, -1));
 
         jLabel24.setText("Mes:");
         jPanel3.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 180, -1, 20));
 
-        cmbMes1.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        cmbMes1.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         cmbMes1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" }));
         jPanel3.add(cmbMes1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 180, -1, -1));
 
         jLabel25.setText("Año:");
         jPanel3.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 180, -1, 20));
 
-        cmbAño1.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        cmbAño1.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         cmbAño1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", "2023", "2024", "2025", "2026" }));
         jPanel3.add(cmbAño1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 180, -1, -1));
 

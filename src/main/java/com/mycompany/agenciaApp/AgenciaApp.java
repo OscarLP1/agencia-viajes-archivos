@@ -15,6 +15,8 @@ Profesor o con el monitor asignado a este curso.
 package com.mycompany.agenciaApp;
 
 import UI.VistaPrincipal;
+import UI.EstiloAplicacion;
+import javax.swing.SwingUtilities;
 
 
 /**
@@ -24,12 +26,11 @@ import UI.VistaPrincipal;
 public class AgenciaApp {
 
     public static void main(String[] args) {
-        //Invocacion de la ventana principal
-        VistaPrincipal ventana = new VistaPrincipal();
-        ventana.setVisible(true);
-        ventana.setLocationRelativeTo(null);
-        
-        //Cambios en admin y en tabla
-
+        EstiloAplicacion.aplicar();
+        SwingUtilities.invokeLater(() -> {
+            VistaPrincipal ventana = new VistaPrincipal();
+            ventana.setLocationRelativeTo(null);
+            ventana.setVisible(true);
+        });
     }
 }

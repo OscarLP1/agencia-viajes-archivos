@@ -70,8 +70,8 @@ public class EditarInformacion extends javax.swing.JPanel {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel6.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel6.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(37, 99, 235));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Editar Información");
         jLabel6.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);

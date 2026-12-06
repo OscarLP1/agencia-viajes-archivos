@@ -73,7 +73,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         txtConsulta.setBackground(new java.awt.Color(153, 204, 255));
-        txtConsulta.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtConsulta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtConsulta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/search_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
         txtConsulta.setText("       Consultar");
         txtConsulta.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
@@ -91,7 +91,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         jPanel5.add(txtConsulta, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 240, 60));
 
         txtSalir.setBackground(new java.awt.Color(153, 204, 255));
-        txtSalir.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtSalir.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
         txtSalir.setText("       Cerrar Sesión");
         txtSalir.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
@@ -113,7 +113,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         jPanel5.add(txtImagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 80, 80));
 
         txtReserva.setBackground(new java.awt.Color(153, 204, 255));
-        txtReserva.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtReserva.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtReserva.setIcon(new javax.swing.ImageIcon(getClass().getResource("/calendar_month_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
         txtReserva.setText("      Reservar Vuelo");
         txtReserva.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
@@ -131,7 +131,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         jPanel5.add(txtReserva, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 240, 60));
 
         txtPagoBoleto.setBackground(new java.awt.Color(153, 204, 255));
-        txtPagoBoleto.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtPagoBoleto.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtPagoBoleto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/payments_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
         txtPagoBoleto.setText("      Pago de Boletos");
         txtPagoBoleto.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
@@ -149,7 +149,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         jPanel5.add(txtPagoBoleto, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 240, 60));
 
         txtTarjeta.setBackground(new java.awt.Color(153, 204, 255));
-        txtTarjeta.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtTarjeta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtTarjeta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/credit_card_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
         txtTarjeta.setText("      Tarjeta Credito");
         txtTarjeta.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
@@ -167,7 +167,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         jPanel5.add(txtTarjeta, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 240, 60));
 
         txtEditar.setBackground(new java.awt.Color(153, 204, 255));
-        txtEditar.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtEditar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edit_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
         txtEditar.setText("      Editar Información");
         txtEditar.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
@@ -184,7 +184,7 @@ public class OpcionesSeleccionarUno extends javax.swing.JFrame {
         });
         jPanel5.add(txtEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 390, 240, 60));
 
-        txtUsuario.setFont(new java.awt.Font("Myanmar Text", 1, 18)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         txtUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtUsuario.setText("Nombre del Usuario");
         jPanel5.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 240, 40));

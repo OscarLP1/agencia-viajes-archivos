@@ -59,8 +59,8 @@ public class Signin extends javax.swing.JPanel {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(37, 99, 235));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Registrarse");
 
@@ -80,35 +80,35 @@ public class Signin extends javax.swing.JPanel {
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
-        lblCedula.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        lblCedula.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblCedula.setText("Cedula:");
 
-        jLabel2.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setText("Nombre:");
 
-        jLabel3.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel3.setText("Apellido:");
 
-        jLabel4.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setText("Correo:");
 
-        jLabel6.setFont(new java.awt.Font("Myanmar Text", 1, 12)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setText("Contraseña:");
 
         txtCedula.setBackground(new java.awt.Color(232, 232, 232));
-        txtCedula.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        txtCedula.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtCedula.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
 
         txtNombre.setBackground(new java.awt.Color(232, 232, 232));
-        txtNombre.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtNombre.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
 
         txtApellido.setBackground(new java.awt.Color(232, 232, 232));
-        txtApellido.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        txtApellido.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtApellido.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
 
         txtCorreo.setBackground(new java.awt.Color(232, 232, 232));
-        txtCorreo.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        txtCorreo.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtCorreo.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
         txtCorreo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -117,7 +117,7 @@ public class Signin extends javax.swing.JPanel {
         });
 
         txtContraseña.setBackground(new java.awt.Color(232, 232, 232));
-        txtContraseña.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        txtContraseña.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtContraseña.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);

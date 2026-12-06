@@ -81,8 +81,8 @@ public class TarjetasCredito extends javax.swing.JPanel {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel6.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel6.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(37, 99, 235));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Tarjetas de Credito");
         jLabel6.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -104,16 +104,16 @@ public class TarjetasCredito extends javax.swing.JPanel {
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel7.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel7.setFont(new java.awt.Font("Myanmar Text", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(37, 99, 235));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("Lista de Tarjetas");
         jLabel7.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 0, 480, 70));
 
         jLabel8.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel8.setFont(new java.awt.Font("Myanmar Text", 1, 24)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(37, 99, 235));
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setText("Agregar Tarjeta");
         jLabel8.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -123,27 +123,27 @@ public class TarjetasCredito extends javax.swing.JPanel {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel3.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("Número de Tarjeta");
 
-        txtNumeroTarjeta.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtNumeroTarjeta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNumeroTarjeta.setPreferredSize(new java.awt.Dimension(60, 30));
 
-        jLabel4.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Fecha de Vencimiento");
 
-        cmbMes.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        cmbMes.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "5", "6", "7", "8", "9", "10", "11", "12" }));
 
-        txtAño.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtAño.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        jLabel5.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Código de Seguridad");
 
-        txtCodigoSeguridad.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtCodigoSeguridad.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (8).png"))); // NOI18N
         jButton2.setBorder(null);
@@ -225,7 +225,7 @@ public class TarjetasCredito extends javax.swing.JPanel {
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblTarjetas.setFont(new java.awt.Font("Myanmar Text", 0, 12)); // NOI18N
+        tblTarjetas.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         tblTarjetas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -487,7 +487,7 @@ private void cargarTabla() {
            }
            tblTarjetas.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
            tblTarjetas.getTableHeader().setOpaque(false);
-           tblTarjetas.getTableHeader().setBackground(new Color(32,136,206));
+           tblTarjetas.getTableHeader().setBackground(new Color(37,99,235));
            tblTarjetas.getTableHeader().setForeground(new Color(255,255,255));
            tblTarjetas.setRowHeight(30);
            tblTarjetas.setAutoResizeMode(AUTO_RESIZE_ALL_COLUMNS);

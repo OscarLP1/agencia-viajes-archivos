@@ -63,8 +63,8 @@ public class Tarjetas extends javax.swing.JFrame {
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel6.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel6.setFont(new java.awt.Font("Myanmar Text", 1, 48)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(89, 137, 234));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(37, 99, 235));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Agregar Tarjeta ");
         jLabel6.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -102,28 +102,28 @@ public class Tarjetas extends javax.swing.JFrame {
         });
         jPanel5.add(btnLimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(268, 412, -1, -1));
 
-        jLabel3.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("Número de Tarjeta");
 
-        txtNumeroTarjeta.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtNumeroTarjeta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNumeroTarjeta.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNumeroTarjeta.setPreferredSize(new java.awt.Dimension(60, 30));
 
-        cmbMes.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        cmbMes.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "5", "6", "7", "8", "9", "10", "11", "12" }));
 
-        jLabel4.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Fecha de Vencimiento");
 
-        jLabel5.setFont(new java.awt.Font("Myanmar Text", 1, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Código de Seguridad");
 
-        txtAño.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtAño.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        txtCodigoSeguridad.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtCodigoSeguridad.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);

@@ -1,21 +1,39 @@
 package UI;
 
+import java.awt.AWTEvent;
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
 import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.Window;
+import java.awt.event.AWTEventListener;
+import java.awt.event.ContainerAdapter;
+import java.awt.event.ContainerEvent;
+import java.awt.event.WindowEvent;
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.UIManager;
+import javax.swing.SwingUtilities;
 import javax.swing.border.Border;
 import javax.swing.plaf.nimbus.NimbusLookAndFeel;
 
 /** Configuración visual compartida por las ventanas de la aplicación. */
 public final class EstiloAplicacion {
 
-    private static final Color TINTA = new Color(29, 40, 64);
-    private static final Color AZUL = new Color(37, 99, 235);
-    private static final Color TURQUESA = new Color(13, 148, 136);
-    private static final Color FONDO = new Color(246, 248, 252);
-    private static final Color SUPERFICIE = Color.WHITE;
-    private static final Color BORDE = new Color(213, 221, 232);
+    public static final Color TINTA = new Color(29, 40, 64);
+    public static final Color AZUL = new Color(37, 99, 235);
+    public static final Color TURQUESA = new Color(13, 148, 136);
+    public static final Color FONDO = new Color(246, 248, 252);
+    public static final Color SUPERFICIE = Color.WHITE;
+    public static final Color BORDE = new Color(213, 221, 232);
+    private static boolean escuchaVentanasInstalado;
 
     private EstiloAplicacion() {
     }
@@ -79,5 +97,79 @@ public final class EstiloAplicacion {
         UIManager.put("TableHeader.background", new Color(235, 241, 249));
         UIManager.put("TableHeader.foreground", TINTA);
         UIManager.put("ScrollPane.border", BorderFactory.createEmptyBorder());
+
+        if (!escuchaVentanasInstalado) {
+            AWTEventListener escuchaVentanas = event -> {
+                if (event instanceof WindowEvent ventana
+                        && ventana.getID() == WindowEvent.WINDOW_OPENED
+                        && !(ventana.getWindow() instanceof VistaPrincipal)) {
+                    SwingUtilities.invokeLater(() -> aplicarA(ventana.getWindow()));
+                }
+            };
+            Toolkit.getDefaultToolkit().addAWTEventListener(escuchaVentanas, AWTEvent.WINDOW_EVENT_MASK);
+            escuchaVentanasInstalado = true;
+        }
+    }
+
+    private static void aplicarA(Window ventana) {
+        aplicarA((Container) ventana);
+    }
+
+    private static void aplicarA(Container contenedor) {
+        if (contenedor instanceof JComponent panel
+                && !Boolean.TRUE.equals(panel.getClientProperty("estiloAplicacionInstalado"))) {
+            panel.putClientProperty("estiloAplicacionInstalado", true);
+            contenedor.addContainerListener(new ContainerAdapter() {
+                @Override
+                public void componentAdded(ContainerEvent event) {
+                    if (event.getChild() instanceof Container hijo) {
+                        SwingUtilities.invokeLater(() -> aplicarA(hijo));
+                    }
+                }
+            });
+        }
+
+        for (Component componente : contenedor.getComponents()) {
+            if (componente instanceof JTextField campo) {
+                campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                campo.setForeground(TINTA);
+                campo.setBackground(SUPERFICIE);
+                campo.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(BORDE),
+                        BorderFactory.createEmptyBorder(2, 9, 2, 9)));
+            } else if (componente instanceof JComboBox<?> lista) {
+                lista.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                lista.setForeground(TINTA);
+                lista.setBackground(SUPERFICIE);
+            } else if (componente instanceof JButton boton
+                    && boton.getText() != null && !boton.getText().isBlank()) {
+                boton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+                boton.setForeground(SUPERFICIE);
+                boton.setBackground(AZUL);
+                boton.setFocusPainted(false);
+                boton.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
+                boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+            } else if (componente instanceof JLabel etiqueta
+                    && etiqueta.getText() != null && !etiqueta.getText().isBlank()) {
+                Font fuente = etiqueta.getFont();
+                etiqueta.setFont(new Font("Segoe UI", fuente.getStyle(), Math.max(13, fuente.getSize())));
+            } else if (componente instanceof JTable tabla) {
+                tabla.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+                tabla.setRowHeight(Math.max(tabla.getRowHeight(), 28));
+                tabla.setForeground(TINTA);
+                tabla.setSelectionBackground(new Color(219, 234, 254));
+                tabla.setSelectionForeground(TINTA);
+                tabla.setGridColor(new Color(231, 236, 243));
+                tabla.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+                tabla.getTableHeader().setBackground(new Color(235, 241, 249));
+                tabla.getTableHeader().setForeground(TINTA);
+            } else if (componente instanceof JScrollPane scroll) {
+                scroll.setBorder(BorderFactory.createEmptyBorder());
+            }
+
+            if (componente instanceof Container hijo) {
+                aplicarA(hijo);
+            }
+        }
     }
 }

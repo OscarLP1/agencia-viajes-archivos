@@ -38,7 +38,7 @@ public class Signin extends JPanel {
         setOpaque(true);
         setBackground(Color.WHITE);
         setLayout(new javax.swing.BoxLayout(this, javax.swing.BoxLayout.Y_AXIS));
-        setPreferredSize(new Dimension(430, 570));
+        setPreferredSize(new Dimension(360, 570));
 
         JLabel titulo = new JLabel("Crea tu cuenta");
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 30));
@@ -154,7 +154,7 @@ public class Signin extends JPanel {
         entrada.setForeground(EstiloAplicacion.TINTA);
         entrada.setBackground(new Color(249, 251, 254));
         entrada.setBorder(Login.bordeCampo());
-        entrada.setPreferredSize(new Dimension(200, 44));
+        entrada.setPreferredSize(new Dimension(160, 44));
     }
 
     private static JPanel fila(JPanel izquierda, JPanel derecha) {

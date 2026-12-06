@@ -9,40 +9,68 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.Rectangle;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.Scrollable;
 import javax.swing.SwingConstants;
+import javax.swing.JViewport;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.LineBorder;
 
 /** Ventana de entrada con diseño adaptable y formularios integrados. */
 public class VistaPrincipal extends JFrame {
 
-    private final JPanel areaFormulario = new JPanel(new java.awt.GridBagLayout());
+    private final JPanel contenido = new JPanel(new BorderLayout(22, 0));
+    private final JPanel areaPrincipal = new JPanel(new BorderLayout(0, 12));
+    private final PanelMarca panelMarca = new PanelMarca();
+    private final JPanel areaFormulario = new AreaFormulario();
+    private final JScrollPane desplazamiento = new JScrollPane(areaFormulario);
+    private final JLabel marcaCompacta = new JLabel("✈   MARACAIBO VIAJES");
 
     public VistaPrincipal() {
         super("Maracaibo Viajes");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(980, 660));
+        setMinimumSize(new Dimension(600, 520));
         setResizable(true);
 
-        JPanel contenido = new JPanel(new BorderLayout(24, 0));
         contenido.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         contenido.setBackground(EstiloAplicacion.FONDO);
-        contenido.add(new PanelMarca(), BorderLayout.WEST);
+        contenido.add(panelMarca, BorderLayout.WEST);
 
         areaFormulario.setBackground(EstiloAplicacion.FONDO);
-        contenido.add(areaFormulario, BorderLayout.CENTER);
+        areaPrincipal.setOpaque(false);
+        marcaCompacta.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        marcaCompacta.setForeground(EstiloAplicacion.TINTA);
+        marcaCompacta.setBorder(BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        areaPrincipal.add(marcaCompacta, BorderLayout.NORTH);
+        desplazamiento.setBorder(BorderFactory.createEmptyBorder());
+        desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        desplazamiento.getViewport().setBackground(EstiloAplicacion.FONDO);
+        desplazamiento.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
+        areaPrincipal.add(desplazamiento, BorderLayout.CENTER);
+        contenido.add(areaPrincipal, BorderLayout.CENTER);
         setContentPane(contenido);
 
         ImageIcon icono = new ImageIcon(getClass().getResource("/Maracaibo.png"));
         setIconImage(icono.getImage());
         mostrarLogin();
-        pack();
-        setMinimumSize(new Dimension(980, 660));
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent event) {
+                ajustarComposicion();
+            }
+        });
+        setSize(1040, 710);
+        ajustarComposicion();
         setLocationRelativeTo(null);
     }
 
@@ -55,17 +83,68 @@ public class VistaPrincipal extends JFrame {
     }
 
     private void mostrarFormulario(JPanel formulario) {
-        JPanel tarjeta = new JPanel(new java.awt.GridBagLayout());
+        JPanel tarjeta = new JPanel(new GridBagLayout());
         tarjeta.setBackground(EstiloAplicacion.SUPERFICIE);
         tarjeta.setBorder(new CompoundBorder(
                 new LineBorder(EstiloAplicacion.BORDE, 1, true),
                 BorderFactory.createEmptyBorder(32, 38, 32, 38)));
-        tarjeta.add(formulario);
+        GridBagConstraints restricciones = new GridBagConstraints();
+        restricciones.gridx = 0;
+        restricciones.gridy = 0;
+        restricciones.weightx = 1;
+        restricciones.fill = GridBagConstraints.HORIZONTAL;
+        tarjeta.add(formulario, restricciones);
 
         areaFormulario.removeAll();
         areaFormulario.add(tarjeta);
         areaFormulario.revalidate();
         areaFormulario.repaint();
+    }
+
+    private void ajustarComposicion() {
+        boolean dosColumnas = getWidth() >= 860;
+        panelMarca.setVisible(dosColumnas);
+        marcaCompacta.setVisible(!dosColumnas);
+        ((BorderLayout) contenido.getLayout()).setHgap(dosColumnas ? 22 : 0);
+        contenido.setBorder(BorderFactory.createEmptyBorder(
+                dosColumnas ? 20 : 12,
+                dosColumnas ? 20 : 12,
+                dosColumnas ? 20 : 12,
+                dosColumnas ? 20 : 12));
+        contenido.revalidate();
+    }
+
+    private static final class AreaFormulario extends JPanel implements Scrollable {
+
+        private AreaFormulario() {
+            super(new GridBagLayout());
+            setOpaque(false);
+        }
+
+        @Override
+        public Dimension getPreferredScrollableViewportSize() {
+            return new Dimension(520, 600);
+        }
+
+        @Override
+        public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return 24;
+        }
+
+        @Override
+        public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return Math.max(24, visibleRect.height - 24);
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportWidth() {
+            return true;
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportHeight() {
+            return false;
+        }
     }
 
     private static final class PanelMarca extends JPanel {
@@ -78,9 +157,9 @@ public class VistaPrincipal extends JFrame {
             setBorder(BorderFactory.createEmptyBorder(42, 34, 30, 34));
 
             JLabel marca = etiqueta("MARACAIBO  /  VIAJES", 13, Font.BOLD, new Color(207, 229, 255));
-            JLabel titulo = etiqueta("El mundo te espera.", 34, Font.BOLD, Color.WHITE);
+            JLabel titulo = etiqueta("El mundo te espera.", 28, Font.BOLD, Color.WHITE);
             titulo.setBorder(BorderFactory.createEmptyBorder(28, 0, 8, 0));
-            JLabel bajada = etiqueta("Encuentra tu próxima historia y deja que nosotros te llevemos.", 16, Font.PLAIN, new Color(226, 238, 255));
+            JLabel bajada = etiqueta("Encuentra tu próxima\nhistoria y deja que\nnosotros te llevemos.", 15, Font.PLAIN, new Color(226, 238, 255));
             bajada.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
 
             add(marca);
@@ -90,7 +169,7 @@ public class VistaPrincipal extends JFrame {
 
             java.net.URL recurso = getClass().getResource("/undraw_Travel_booking_re_6umu.png");
             if (recurso != null) {
-                Image imagen = new ImageIcon(recurso).getImage().getScaledInstance(300, 230, Image.SCALE_SMOOTH);
+                Image imagen = new ImageIcon(recurso).getImage().getScaledInstance(260, 200, Image.SCALE_SMOOTH);
                 JLabel ilustracion = new JLabel(new ImageIcon(imagen));
                 ilustracion.setAlignmentX(CENTER_ALIGNMENT);
                 ilustracion.setHorizontalAlignment(SwingConstants.CENTER);

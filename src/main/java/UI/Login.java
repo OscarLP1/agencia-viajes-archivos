@@ -32,7 +32,7 @@ public class Login extends JPanel {
         setOpaque(true);
         setBackground(Color.WHITE);
         setLayout(new javax.swing.BoxLayout(this, javax.swing.BoxLayout.Y_AXIS));
-        setPreferredSize(new Dimension(430, 480));
+        setPreferredSize(new Dimension(360, 480));
 
         JLabel titulo = new JLabel("Bienvenido de nuevo");
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 30));
@@ -48,14 +48,14 @@ public class Login extends JPanel {
         txtUsuario.setForeground(EstiloAplicacion.TINTA);
         txtUsuario.setBackground(new Color(249, 251, 254));
         txtUsuario.setBorder(bordeCampo());
-        txtUsuario.setPreferredSize(new Dimension(430, 48));
+        txtUsuario.setPreferredSize(new Dimension(360, 48));
         txtUsuario.setToolTipText("Correo electrónico");
 
         pwdContraseña.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         pwdContraseña.setForeground(EstiloAplicacion.TINTA);
         pwdContraseña.setBackground(new Color(249, 251, 254));
         pwdContraseña.setBorder(bordeCampo());
-        pwdContraseña.setPreferredSize(new Dimension(430, 48));
+        pwdContraseña.setPreferredSize(new Dimension(360, 48));
         pwdContraseña.setToolTipText("Contraseña");
 
         add(titulo);
@@ -167,7 +167,7 @@ public class Login extends JPanel {
             setContentAreaFilled(false);
             setOpaque(false);
             setAlignmentX(LEFT_ALIGNMENT);
-            setPreferredSize(new Dimension(430, 50));
+            setPreferredSize(new Dimension(360, 50));
             setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             addMouseListener(new java.awt.event.MouseAdapter() {

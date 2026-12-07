@@ -65,6 +65,13 @@ public class ReservarVuelos extends javax.swing.JPanel {
         }
         
         initComponents();
+        Formulario vista = new Formulario(this);
+        vista.grupo("Origen/Destino/Precio/Estado",jtxtSOrigen,jtxtSDestino,jtxtSPrecio,cmbEstado);
+        vista.grupo("Ver asientos/Por tarifa/Por horario/Limpiar filtros",btnRevisarAsientos1,btnTarifa,btnConsultaHorario,btnReiniciar);
+        vista.tabla("Vuelos",jScrollPane2);
+        vista.titulo("Resumen de reserva");
+        vista.grupo("Vuelos/Precio de vuelos/Precio de asientos/Total",txtCantidadVuelos,txtPrecioVuelos,txtPrecioAsientos,txtTotalNeto);
+        vista.grupo("Reservar/Elegir asientos/Cancelar",btnReservar,btnRevisarAsientos,btnCancelar);
         
         //Verificación para que solamente reciba valores númericos en precio
         AbstractDocument document3 = (AbstractDocument) jtxtSPrecio.getDocument();

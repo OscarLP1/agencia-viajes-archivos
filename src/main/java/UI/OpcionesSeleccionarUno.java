@@ -396,8 +396,8 @@ public class OpcionesSeleccionarUno extends JFrame {
         JPanel textos = new JPanel();
         textos.setOpaque(false);
         textos.setLayout(new javax.swing.BoxLayout(textos, javax.swing.BoxLayout.Y_AXIS));
-        JLabel ruta = new JLabel("PANEL DE VIAJERO  /  " + seccion.toUpperCase());
-        ruta.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        JLabel ruta = new JLabel(seccion);
+        ruta.setFont(new Font("Segoe UI", Font.BOLD, 23));
         ruta.setForeground(AZUL);
         JLabel ayuda = new JLabel(descripcion);
         ayuda.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -407,7 +407,8 @@ public class OpcionesSeleccionarUno extends JFrame {
         textos.add(ayuda);
         cabecera.add(textos, BorderLayout.CENTER);
 
-        JButton volver = new JButton("←  Volver al panel");
+        JButton volver = new JButton("←  Panel");
+        volver.putClientProperty("secundario", true);
         volver.setFont(new Font("Segoe UI", Font.BOLD, 12));
         volver.setForeground(AZUL);
         volver.setBackground(Color.WHITE);
@@ -426,6 +427,7 @@ public class OpcionesSeleccionarUno extends JFrame {
                 BorderFactory.createLineBorder(new Color(225, 232, 241), 1, true),
                 BorderFactory.createEmptyBorder(8, 8, 8, 8)));
         JScrollPane desplazamiento = new JScrollPane(panel);
+        desplazamiento.getVerticalScrollBar().setUnitIncrement(24);
         desplazamiento.setBorder(BorderFactory.createEmptyBorder());
         desplazamiento.setBackground(Color.WHITE);
         desplazamiento.getViewport().setBackground(Color.WHITE);

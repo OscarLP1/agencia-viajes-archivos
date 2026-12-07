@@ -38,6 +38,13 @@ public class PagoDeBoletos extends javax.swing.JPanel {
     public PagoDeBoletos() {
         agencia = new AgenciaDeViajes();//Se instancia el objeto
         initComponents();
+        Formulario vista = new Formulario(this);
+        vista.tabla("Reservas",jScrollPane3);
+        vista.grupo("Ver vuelos/Elegir tarjeta/Pagar boleto",btnMostrarVuelos,jButton1,btnPagarBoleto);
+        vista.tabla("Vuelos de la reserva",jScrollPane5);
+        vista.titulo("Detalle del boleto");
+        vista.grupo("Reserva/Fecha de pago/Total",txtIdReservacion,txtFecha,txtPrecio);
+        vista.grupo("Estado/Enviado por correo/Enviado al aeropuerto",txtEstado,txtEnviadoCorreo,txtEnviadoAeropuerto);
         cargarTabla();
     }
 

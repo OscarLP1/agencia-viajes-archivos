@@ -32,6 +32,13 @@ public class EditarInformacion extends javax.swing.JPanel {
         c2=agencia.leerUsuarioActual();
         System.out.println("Aqui seteo los txt");
         initComponents();
+        Formulario vista = new Formulario(this);
+        vista.titulo("Datos personales");
+        vista.grupo("Nombre/Apellido",txtNombre,txtApellido);
+        vista.titulo("Acceso a la cuenta");
+        vista.grupo("Correo electrónico/Contraseña",txtCorreo,txtContraseña);
+        vista.grupo("Guardar cambios",btnIngresar);
+        vista.espacio();
         txtNombre.setText(c2.getNombre());
         txtApellido.setText(c2.getApellido());
         txtCorreo.setText(c2.getCorreo());

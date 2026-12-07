@@ -40,6 +40,10 @@ public class ConsultarVuelos extends javax.swing.JPanel {
     public ConsultarVuelos() {
         agencia = new AgenciaDeViajes();//Se instancia el objeto
         initComponents();
+        Formulario vista = new Formulario(this);
+        vista.grupo("Origen/Destino/Precio/Estado", jtxtSOrigen1,jtxtSDestino1,jtxtSPrecio,cmbEstado);
+        vista.grupo("Ver asientos/Por tarifa/Por horario/Limpiar filtros",btnRevisarAsientos2,btnTarifa1,btnConsultaHorario1,btnReiniciar1);
+        vista.tabla("Vuelos",jScrollPane2);
         AbstractDocument document3 = (AbstractDocument) jtxtSPrecio.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         

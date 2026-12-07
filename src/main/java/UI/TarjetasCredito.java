@@ -36,6 +36,12 @@ public class TarjetasCredito extends javax.swing.JPanel {
     public TarjetasCredito() {
         agencia = new AgenciaDeViajes();
         initComponents();
+        Formulario vista = new Formulario(this);
+        vista.titulo("Nueva tarjeta");
+        vista.grupo("Número de tarjeta/Mes de vencimiento/Año de vencimiento/Código de seguridad",txtNumeroTarjeta,cmbMes,txtAño,txtCodigoSeguridad);
+        vista.grupo("Guardar tarjeta/Limpiar",btnAñadir,jButton2);
+        vista.tabla("Tarjetas guardadas",jScrollPane1);
+        vista.grupo("Eliminar tarjeta",btnEliminarTarjeta);
         AbstractDocument document3 = (AbstractDocument) txtNumeroTarjeta.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         btnEliminarTarjeta.setEnabled(false);

@@ -134,8 +134,9 @@ public final class EstiloAplicacion {
         } else if (componente instanceof JButton boton
                 && boton.getText() != null && !boton.getText().isBlank()) {
             boton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-            boton.setForeground(SUPERFICIE);
-            boton.setBackground(AZUL);
+            boolean secundario = Boolean.TRUE.equals(boton.getClientProperty("secundario"));
+            boton.setForeground(secundario ? TINTA : SUPERFICIE);
+            boton.setBackground(secundario ? new Color(227,237,252) : AZUL);
             boton.setFocusPainted(false);
             boton.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
             boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));

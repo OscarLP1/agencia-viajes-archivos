@@ -136,7 +136,7 @@ final class Formulario extends JPanel {
         fondo.add(encabezado, BorderLayout.NORTH);
         fondo.add(scroll);
         frame.setContentPane(fondo);
-        frame.setTitle("Maracaibo Viajes · " + titulo);
+        frame.setTitle("Brújula Viajes · " + titulo);
         frame.setResizable(true);
         frame.setMinimumSize(new Dimension(400,300));
         Rectangle pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();

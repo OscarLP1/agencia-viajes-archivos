@@ -51,7 +51,7 @@ public class Admin extends javax.swing.JFrame {
         AbstractDocument document4 = (AbstractDocument) txtId.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
     }
 

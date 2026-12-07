@@ -33,10 +33,10 @@ public class VistaPrincipal extends JFrame {
     private final PanelMarca panelMarca = new PanelMarca();
     private final JPanel areaFormulario = new AreaFormulario();
     private final JScrollPane desplazamiento = new JScrollPane(areaFormulario);
-    private final JLabel marcaCompacta = new JLabel("✈   MARACAIBO VIAJES");
+    private final JLabel marcaCompacta = new JLabel("✈   BRÚJULA VIAJES");
 
     public VistaPrincipal() {
-        super("Maracaibo Viajes");
+        super("Brújula Viajes");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Dimension pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds().getSize();
         int anchoInicial = Math.max(560, Math.min(1040, pantalla.width - 24));
@@ -62,7 +62,7 @@ public class VistaPrincipal extends JFrame {
         contenido.add(areaPrincipal, BorderLayout.CENTER);
         setContentPane(contenido);
 
-        ImageIcon icono = new ImageIcon(getClass().getResource("/Maracaibo.png"));
+        ImageIcon icono = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(icono.getImage());
         mostrarLogin();
         addComponentListener(new ComponentAdapter() {
@@ -182,7 +182,7 @@ public class VistaPrincipal extends JFrame {
             c.fill = GridBagConstraints.HORIZONTAL;
             c.anchor = GridBagConstraints.CENTER;
 
-            JLabel marca = etiqueta("MARACAIBO  /  VIAJES", 12, Font.BOLD, new Color(207, 229, 255));
+            JLabel marca = etiqueta("BRÚJULA  /  VIAJES", 12, Font.BOLD, new Color(207, 229, 255));
             marca.setHorizontalAlignment(SwingConstants.CENTER);
             c.gridy = 0;
             c.insets = new java.awt.Insets(8, 0, 34, 0);

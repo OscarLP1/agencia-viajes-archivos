@@ -58,7 +58,7 @@ public class AsientosMatriz extends javax.swing.JFrame {
         cargarAsientos();
         Formulario.detalleAsientos(this, "Elegir asiento", jPanel1,
                 txtAsiento, txtTipoAsiento, txtEstado, txtPrecio, btnContinuar, btnRandom);
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }

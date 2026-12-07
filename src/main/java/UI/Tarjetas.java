@@ -38,7 +38,7 @@ public class Tarjetas extends javax.swing.JFrame {
         vista.espacio();
         AbstractDocument document3 = (AbstractDocument) txtNumeroTarjeta.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }

@@ -35,7 +35,7 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
         vista.grupo("Día/Mes/Año",cmbDia1,cmbMes1,cmbAño1);
         vista.grupo("Aplicar fechas",btnConfirmar);
         vista.espacio();
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
         
     }

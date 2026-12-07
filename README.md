@@ -1,12 +1,16 @@
-# Agencia de Viajes
+# Brújula Viajes
 
 Aplicación de escritorio para consultar vuelos, crear reservas y gestionar boletos con Java Swing. Los datos se guardan localmente en archivos serializados (`.ser`).
 
 > Proyecto académico. No está preparado para manejar cuentas ni pagos reales.
 
-## Captura de pantalla
+## Interfaz
 
-El repositorio incluye ilustraciones y recursos de interfaz, pero no una captura de la aplicación en ejecución. Añade una captura real en `docs/assets/pantalla-principal.png` y enlázala aquí cuando esté disponible.
+![Panel del viajero de Brújula Viajes con accesos a vuelos, reservas, boletos y tarjetas](docs/assets/panel.png)
+
+| Inicio de sesión | Consulta de vuelos |
+| --- | --- |
+| ![Pantalla de acceso a Brújula Viajes](docs/assets/acceso.png) | ![Tabla de vuelos con filtros de origen, destino y precio](docs/assets/vuelos.png) |
 
 ## Funcionalidades
 
@@ -86,8 +90,8 @@ classDiagram
 Desde la raíz del repositorio:
 
 ```bash
-git clone https://github.com/OscarLP1/AgenciaDeViajesConArchivos.git
-cd AgenciaDeViajesConArchivos
+git clone https://github.com/OscarLP1/agencia-viajes-archivos.git
+cd agencia-viajes-archivos
 mvn clean compile
 mvn exec:java "-Dexec.mainClass=com.mycompany.agenciaApp.AgenciaApp"
 ```

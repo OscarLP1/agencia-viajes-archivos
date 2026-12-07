@@ -37,7 +37,7 @@ public class SeleccionarTarjeta extends javax.swing.JFrame {
         vista.tabla("Tarjetas guardadas",jScrollPane1);
         vista.grupo("Usar tarjeta",btnSeleccionar);
         cargarTabla();
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }

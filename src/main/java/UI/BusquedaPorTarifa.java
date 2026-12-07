@@ -40,7 +40,7 @@ public class BusquedaPorTarifa extends javax.swing.JFrame {
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         AbstractDocument document4 = (AbstractDocument) txtPrecioMaximo.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
         
     }

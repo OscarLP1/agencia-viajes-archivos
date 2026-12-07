@@ -56,7 +56,7 @@ public class OpcionesSeleccionarUno extends JFrame {
     private ArrayList<Vuelo> listaVuelos = new ArrayList<>();
 
     public OpcionesSeleccionarUno() {
-        super("Maracaibo Viajes · Panel de viajero");
+        super("Brújula Viajes · Panel de viajero");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setMinimumSize(new Dimension(680, 560));
 
@@ -83,7 +83,7 @@ public class OpcionesSeleccionarUno extends JFrame {
         shell.add(construirAreaPrincipal(), BorderLayout.CENTER);
         setContentPane(shell);
 
-        URL icono = getClass().getResource("/Maracaibo.png");
+        URL icono = getClass().getResource("/brujula.png");
         if (icono != null) {
             setIconImage(new ImageIcon(icono).getImage());
         }
@@ -99,7 +99,7 @@ public class OpcionesSeleccionarUno extends JFrame {
         parteSuperior.setOpaque(false);
         parteSuperior.setLayout(new javax.swing.BoxLayout(parteSuperior, javax.swing.BoxLayout.Y_AXIS));
 
-        JLabel marca = new JLabel("MARACAIBO");
+        JLabel marca = new JLabel("BRÚJULA");
         marca.setFont(new Font("Segoe UI", Font.BOLD, 18));
         marca.setForeground(Color.WHITE);
         marca.setAlignmentX(LEFT_ALIGNMENT);
@@ -169,7 +169,7 @@ public class OpcionesSeleccionarUno extends JFrame {
         barraLateral.addComponentListener(new ComponentAdapter() {
             @Override public void componentResized(ComponentEvent e) {
                 boolean estrecha = barraLateral.getWidth() < 150;
-                marca.setText(estrecha ? "MV" : "MARACAIBO");
+                marca.setText(estrecha ? "BV" : "BRÚJULA");
                 subtituloMarca.setVisible(!estrecha);
                 seccion.setVisible(!estrecha);
                 pie.setVisible(!estrecha);

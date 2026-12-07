@@ -11,7 +11,7 @@
         <maven.compiler.target>19</maven.compiler.target>
         <exec.mainClass>com.mycompany.agenciadeviajes.AgenciaDeViajes</exec.mainClass>
     </properties>
-    <name>AgenciaAPP</name>
+    <name>Brújula Viajes</name>
     <dependencies>
         <dependency>
             <groupId>org.netbeans.external</groupId>

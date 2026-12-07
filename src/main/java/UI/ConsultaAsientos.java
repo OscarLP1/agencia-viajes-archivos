@@ -47,7 +47,7 @@ public class ConsultaAsientos extends javax.swing.JFrame {
         cargarAsientos();
         Formulario.detalleAsientos(this, "Mapa de asientos", jPanel1,
                 txtAsiento, txtTipoAsiento, txtEstado, txtPrecio);
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
+        ImageIcon imagen = new ImageIcon(getClass().getResource("/brujula.png"));
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }

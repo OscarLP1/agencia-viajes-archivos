@@ -16,6 +16,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -111,63 +112,65 @@ public final class EstiloAplicacion {
         }
     }
 
-    private static void aplicarA(Window ventana) {
-        aplicarA((Container) ventana);
-    }
-
-    private static void aplicarA(Container contenedor) {
-        if (contenedor instanceof JComponent panel
-                && !Boolean.TRUE.equals(panel.getClientProperty("estiloAplicacionInstalado"))) {
-            panel.putClientProperty("estiloAplicacionInstalado", true);
-            contenedor.addContainerListener(new ContainerAdapter() {
-                @Override
-                public void componentAdded(ContainerEvent event) {
-                    if (event.getChild() instanceof Container hijo) {
-                        SwingUtilities.invokeLater(() -> aplicarA(hijo));
-                    }
-                }
-            });
+    public static void aplicarA(Component componente) {
+        if (componente instanceof JTextField campo) {
+            campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            campo.setForeground(TINTA);
+            campo.setBackground(SUPERFICIE);
+            campo.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(BORDE),
+                    BorderFactory.createEmptyBorder(2, 9, 2, 9)));
+        } else if (componente instanceof JPasswordField campo) {
+            campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            campo.setForeground(TINTA);
+            campo.setBackground(SUPERFICIE);
+            campo.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(BORDE),
+                    BorderFactory.createEmptyBorder(2, 9, 2, 9)));
+        } else if (componente instanceof JComboBox<?> lista) {
+            lista.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            lista.setForeground(TINTA);
+            lista.setBackground(SUPERFICIE);
+        } else if (componente instanceof JButton boton
+                && boton.getText() != null && !boton.getText().isBlank()) {
+            boton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            boton.setForeground(SUPERFICIE);
+            boton.setBackground(AZUL);
+            boton.setFocusPainted(false);
+            boton.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
+            boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        } else if (componente instanceof JLabel etiqueta
+                && etiqueta.getText() != null && !etiqueta.getText().isBlank()) {
+            Font fuente = etiqueta.getFont();
+            int tamaño = Math.max(13, Math.min(32, fuente.getSize()));
+            etiqueta.setFont(new Font("Segoe UI", fuente.getStyle(), tamaño));
+        } else if (componente instanceof JTable tabla) {
+            tabla.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            tabla.setRowHeight(Math.max(tabla.getRowHeight(), 30));
+            tabla.setForeground(TINTA);
+            tabla.setBackground(SUPERFICIE);
+            tabla.setSelectionBackground(new Color(219, 234, 254));
+            tabla.setSelectionForeground(TINTA);
+            tabla.setGridColor(new Color(231, 236, 243));
+            tabla.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+            tabla.getTableHeader().setBackground(new Color(235, 241, 249));
+            tabla.getTableHeader().setForeground(TINTA);
+        } else if (componente instanceof JScrollPane scroll) {
+            scroll.setBorder(BorderFactory.createEmptyBorder());
         }
 
-        for (Component componente : contenedor.getComponents()) {
-            if (componente instanceof JTextField campo) {
-                campo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-                campo.setForeground(TINTA);
-                campo.setBackground(SUPERFICIE);
-                campo.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(BORDE),
-                        BorderFactory.createEmptyBorder(2, 9, 2, 9)));
-            } else if (componente instanceof JComboBox<?> lista) {
-                lista.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-                lista.setForeground(TINTA);
-                lista.setBackground(SUPERFICIE);
-            } else if (componente instanceof JButton boton
-                    && boton.getText() != null && !boton.getText().isBlank()) {
-                boton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-                boton.setForeground(SUPERFICIE);
-                boton.setBackground(AZUL);
-                boton.setFocusPainted(false);
-                boton.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
-                boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-            } else if (componente instanceof JLabel etiqueta
-                    && etiqueta.getText() != null && !etiqueta.getText().isBlank()) {
-                Font fuente = etiqueta.getFont();
-                etiqueta.setFont(new Font("Segoe UI", fuente.getStyle(), Math.max(13, fuente.getSize())));
-            } else if (componente instanceof JTable tabla) {
-                tabla.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-                tabla.setRowHeight(Math.max(tabla.getRowHeight(), 28));
-                tabla.setForeground(TINTA);
-                tabla.setSelectionBackground(new Color(219, 234, 254));
-                tabla.setSelectionForeground(TINTA);
-                tabla.setGridColor(new Color(231, 236, 243));
-                tabla.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-                tabla.getTableHeader().setBackground(new Color(235, 241, 249));
-                tabla.getTableHeader().setForeground(TINTA);
-            } else if (componente instanceof JScrollPane scroll) {
-                scroll.setBorder(BorderFactory.createEmptyBorder());
+        if (componente instanceof Container contenedor) {
+            if (contenedor instanceof JComponent panel
+                && !Boolean.TRUE.equals(panel.getClientProperty("estiloAplicacionInstalado"))) {
+                panel.putClientProperty("estiloAplicacionInstalado", true);
+                contenedor.addContainerListener(new ContainerAdapter() {
+                    @Override
+                    public void componentAdded(ContainerEvent event) {
+                        SwingUtilities.invokeLater(() -> aplicarA(event.getChild()));
+                    }
+                });
             }
-
-            if (componente instanceof Container hijo) {
+            for (Component hijo : contenedor.getComponents()) {
                 aplicarA(hijo);
             }
         }

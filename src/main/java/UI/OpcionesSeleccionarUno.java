@@ -356,7 +356,7 @@ public class OpcionesSeleccionarUno extends JFrame {
     }
 
     private void consultarVuelos() {
-        cargarPanel(new ConsultarVuelos());
+        cargarPanel(new ConsultarVuelos(), "Explora vuelos", "Compara destinos, horarios y tarifas.");
     }
 
     private void reservarVuelo() {
@@ -367,29 +367,75 @@ public class OpcionesSeleccionarUno extends JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "No se pudo preparar la reserva. Intenta de nuevo.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
-        cargarPanel(new ReservarVuelos());
+        cargarPanel(new ReservarVuelos(), "Reserva tu viaje", "Elige un itinerario y revisa tus asientos.");
     }
 
     private void pagarBoletos() {
         agencia.guardarTarjetaActual((TarjetaCredito) null);
-        cargarPanel(new PagoDeBoletos());
+        cargarPanel(new PagoDeBoletos(), "Tus boletos", "Revisa tus reservas y continúa con el pago.");
     }
 
     private void gestionarTarjetas() {
-        cargarPanel(new TarjetasCredito());
+        cargarPanel(new TarjetasCredito(), "Métodos de pago", "Administra las tarjetas guardadas en tu cuenta.");
     }
 
     private void editarPerfil() {
-        cargarPanel(new EditarInformacion());
+        cargarPanel(new EditarInformacion(), "Tu perfil", "Actualiza los datos de tu cuenta.");
     }
 
-    private void cargarPanel(JPanel panel) {
+    private void cargarPanel(JPanel panel, String seccion, String descripcion) {
+        EstiloAplicacion.aplicarA(panel);
+        panel.setBackground(Color.WHITE);
+
+        JPanel modulo = new JPanel(new BorderLayout(0, 18));
+        modulo.setBackground(FONDO);
+        modulo.setBorder(BorderFactory.createEmptyBorder(18, 24, 24, 24));
+
+        JPanel cabecera = new JPanel(new BorderLayout(16, 0));
+        cabecera.setOpaque(false);
+        JPanel textos = new JPanel();
+        textos.setOpaque(false);
+        textos.setLayout(new javax.swing.BoxLayout(textos, javax.swing.BoxLayout.Y_AXIS));
+        JLabel ruta = new JLabel("PANEL DE VIAJERO  /  " + seccion.toUpperCase());
+        ruta.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        ruta.setForeground(AZUL);
+        JLabel ayuda = new JLabel(descripcion);
+        ayuda.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        ayuda.setForeground(TEXTO_SECUNDARIO);
+        textos.add(ruta);
+        textos.add(javax.swing.Box.createVerticalStrut(4));
+        textos.add(ayuda);
+        cabecera.add(textos, BorderLayout.CENTER);
+
+        JButton volver = new JButton("←  Volver al panel");
+        volver.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        volver.setForeground(AZUL);
+        volver.setBackground(Color.WHITE);
+        volver.setFocusPainted(false);
+        volver.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        volver.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(219, 229, 242), 1, true),
+                BorderFactory.createEmptyBorder(10, 14, 10, 14)));
+        volver.addActionListener(event -> mostrarInicio());
+        cabecera.add(volver, BorderLayout.EAST);
+        modulo.add(cabecera, BorderLayout.NORTH);
+
+        JPanel superficie = new JPanel(new BorderLayout());
+        superficie.setBackground(Color.WHITE);
+        superficie.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(225, 232, 241), 1, true),
+                BorderFactory.createEmptyBorder(8, 8, 8, 8)));
         JScrollPane desplazamiento = new JScrollPane(panel);
         desplazamiento.setBorder(BorderFactory.createEmptyBorder());
+        desplazamiento.setBackground(Color.WHITE);
+        desplazamiento.getViewport().setBackground(Color.WHITE);
         desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         desplazamiento.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        superficie.add(desplazamiento, BorderLayout.CENTER);
+        modulo.add(superficie, BorderLayout.CENTER);
+
         areaTrabajo.removeAll();
-        areaTrabajo.add(desplazamiento, BorderLayout.CENTER);
+        areaTrabajo.add(modulo, BorderLayout.CENTER);
         areaTrabajo.revalidate();
         areaTrabajo.repaint();
     }

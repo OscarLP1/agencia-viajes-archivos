@@ -145,16 +145,56 @@ final class Formulario extends JPanel {
         return vista;
     }
 
-    void mapa(JPanel asientos) {
+    static void detalleAsientos(JFrame frame, String titulo, JPanel asientos,
+            JLabel asiento, JLabel clase, JLabel estado, JLabel precio, JButton... botones) {
+        ventana(frame, titulo, 760, 680);
+        JPanel fondo = (JPanel) frame.getContentPane();
         asientos.setLayout(null);
-        Rectangle limites = new Rectangle();
-        for (Component c : asientos.getComponents()) limites.add(c.getBounds());
-        asientos.setPreferredSize(new Dimension(limites.width+32,limites.height+24));
-        JPanel centro = new JPanel(new GridBagLayout());
-        centro.add(asientos);
-        JScrollPane scroll = new JScrollPane(centro);
-        scroll.setPreferredSize(new Dimension(1,290));
-        fila(scroll,1);
+        Rectangle limites = null;
+        for (Component c : asientos.getComponents()) {
+            limites = limites == null ? c.getBounds() : limites.union(c.getBounds());
+        }
+        if (limites != null) {
+            for (Component c : asientos.getComponents()) {
+                c.setLocation(c.getX()-limites.x+8, c.getY()-limites.y+8);
+            }
+            asientos.setPreferredSize(new Dimension(limites.width+16, limites.height+16));
+        }
+        JPanel cabina = new JPanel(new GridBagLayout());
+        cabina.setBackground(SUPERFICIE);
+        cabina.add(asientos);
+        JScrollPane mapa = new JScrollPane(cabina);
+        mapa.getVerticalScrollBar().setUnitIncrement(30);
+
+        JPanel ficha = new JPanel();
+        Formulario detalle = new Formulario(ficha);
+        detalle.titulo("Detalle del asiento");
+        detalle.grupo("Asiento/Clase/Estado/Precio", asiento, clase, estado, precio);
+        if (botones.length > 0) detalle.grupo("Continuar/Al azar", botones);
+        detalle.espacio();
+        JScrollPane lateral = new JScrollPane(ficha);
+        lateral.getVerticalScrollBar().setUnitIncrement(24);
+        JPanel columnas = new JPanel(new BorderLayout(14,12));
+        columnas.setOpaque(false);
+        columnas.add(mapa, BorderLayout.CENTER);
+        Runnable distribuir = () -> {
+            boolean estrecha = columnas.getWidth() < 570;
+            String posicion = estrecha ? BorderLayout.SOUTH : BorderLayout.EAST;
+            BorderLayout layout = (BorderLayout) columnas.getLayout();
+            if (!posicion.equals(layout.getConstraints(lateral))) {
+                columnas.remove(lateral);
+                lateral.setPreferredSize(estrecha ? new Dimension(1,215) : new Dimension(235,1));
+                columnas.add(lateral,posicion);
+                columnas.revalidate();
+            }
+        };
+        columnas.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override public void componentResized(java.awt.event.ComponentEvent e) { distribuir.run(); }
+        });
+        BorderLayout layout = (BorderLayout) fondo.getLayout();
+        fondo.remove(layout.getLayoutComponent(BorderLayout.CENTER));
+        fondo.add(columnas, BorderLayout.CENTER);
+        distribuir.run();
     }
 
     void espacio() { fila(Box.createVerticalGlue(),1); }

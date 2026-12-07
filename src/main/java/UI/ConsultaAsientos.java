@@ -45,9 +45,8 @@ public class ConsultaAsientos extends javax.swing.JFrame {
         setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
         initComponents();
         cargarAsientos();
-        Formulario vista = Formulario.ventana(this,"Mapa de asientos",690,760);
-        vista.mapa(jPanel1);
-        vista.grupo("Asiento/Clase/Estado/Precio",txtAsiento,txtTipoAsiento,txtEstado,txtPrecio);
+        Formulario.detalleAsientos(this, "Mapa de asientos", jPanel1,
+                txtAsiento, txtTipoAsiento, txtEstado, txtPrecio);
         ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

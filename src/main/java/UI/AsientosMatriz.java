@@ -56,10 +56,8 @@ public class AsientosMatriz extends javax.swing.JFrame {
         setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
         initComponents();
         cargarAsientos();
-        Formulario vista = Formulario.ventana(this,"Elegir asiento",690,760);
-        vista.mapa(jPanel1);
-        vista.grupo("Asiento/Clase/Estado/Precio",txtAsiento,txtTipoAsiento,txtEstado,txtPrecio);
-        vista.grupo("Continuar/Al azar",btnContinuar,btnRandom);
+        Formulario.detalleAsientos(this, "Elegir asiento", jPanel1,
+                txtAsiento, txtTipoAsiento, txtEstado, txtPrecio, btnContinuar, btnRandom);
         ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

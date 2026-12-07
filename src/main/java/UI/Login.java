@@ -5,7 +5,10 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.util.Arrays;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -31,52 +34,44 @@ public class Login extends JPanel {
     public Login(Runnable alRegistrar) {
         setOpaque(true);
         setBackground(Color.WHITE);
-        setLayout(new javax.swing.BoxLayout(this, javax.swing.BoxLayout.Y_AXIS));
-        setPreferredSize(new Dimension(360, 480));
+        setLayout(new GridBagLayout());
+        setPreferredSize(new Dimension(420, 430));
 
-        JLabel titulo = new JLabel("Bienvenido de nuevo");
-        titulo.setFont(new Font("Segoe UI", Font.BOLD, 30));
+        JLabel titulo = new JLabel("Inicia sesión");
+        titulo.setFont(new Font("Segoe UI", Font.BOLD, 32));
         titulo.setForeground(EstiloAplicacion.TINTA);
-        titulo.setAlignmentX(LEFT_ALIGNMENT);
 
         JLabel subtitulo = new JLabel("Ingresa a tu cuenta para continuar.");
         subtitulo.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         subtitulo.setForeground(new Color(105, 119, 139));
-        subtitulo.setAlignmentX(LEFT_ALIGNMENT);
 
         txtUsuario.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         txtUsuario.setForeground(EstiloAplicacion.TINTA);
         txtUsuario.setBackground(new Color(249, 251, 254));
         txtUsuario.setBorder(bordeCampo());
-        txtUsuario.setPreferredSize(new Dimension(360, 48));
+        txtUsuario.setPreferredSize(new Dimension(420, 48));
         txtUsuario.setToolTipText("Correo electrónico");
 
         pwdContraseña.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         pwdContraseña.setForeground(EstiloAplicacion.TINTA);
         pwdContraseña.setBackground(new Color(249, 251, 254));
         pwdContraseña.setBorder(bordeCampo());
-        pwdContraseña.setPreferredSize(new Dimension(360, 48));
+        pwdContraseña.setPreferredSize(new Dimension(420, 48));
         pwdContraseña.setToolTipText("Contraseña");
 
-        add(titulo);
-        add(javax.swing.Box.createVerticalStrut(8));
-        add(subtitulo);
-        add(javax.swing.Box.createVerticalStrut(34));
-        add(campo("CORREO ELECTRÓNICO", txtUsuario));
-        add(javax.swing.Box.createVerticalStrut(20));
-        add(campo("CONTRASEÑA", pwdContraseña));
-        add(javax.swing.Box.createVerticalStrut(30));
+        agregar(titulo, 0, 5);
+        agregar(subtitulo, 1, 34);
+        agregar(campo("CORREO ELECTRÓNICO", txtUsuario), 2, 18);
+        agregar(campo("CONTRASEÑA", pwdContraseña), 3, 26);
 
         BotonPrincipal ingresar = new BotonPrincipal("Iniciar sesión");
-        ingresar.setAlignmentX(LEFT_ALIGNMENT);
         ingresar.addActionListener(event -> iniciarSesion());
-        add(ingresar);
+        agregar(ingresar, 4, 16);
         txtUsuario.addActionListener(event -> pwdContraseña.requestFocusInWindow());
         pwdContraseña.addActionListener(event -> iniciarSesion());
 
-        JPanel pie = new JPanel(new GridLayout(1, 2, 4, 0));
+        JPanel pie = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
         pie.setOpaque(false);
-        pie.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         JLabel pregunta = new JLabel("¿Aún no tienes cuenta?");
         pregunta.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         pregunta.setForeground(new Color(105, 119, 139));
@@ -91,7 +86,18 @@ public class Login extends JPanel {
         crearCuenta.addActionListener(event -> alRegistrar.run());
         pie.add(pregunta);
         pie.add(crearCuenta);
-        add(pie);
+        agregar(pie, 5, 0);
+    }
+
+    private void agregar(java.awt.Component componente, int fila, int espacioInferior) {
+        GridBagConstraints restricciones = new GridBagConstraints();
+        restricciones.gridx = 0;
+        restricciones.gridy = fila;
+        restricciones.weightx = 1;
+        restricciones.fill = GridBagConstraints.HORIZONTAL;
+        restricciones.anchor = GridBagConstraints.WEST;
+        restricciones.insets = new Insets(0, 0, espacioInferior, 0);
+        add(componente, restricciones);
     }
 
     private void iniciarSesion() {
@@ -167,7 +173,7 @@ public class Login extends JPanel {
             setContentAreaFilled(false);
             setOpaque(false);
             setAlignmentX(LEFT_ALIGNMENT);
-            setPreferredSize(new Dimension(360, 50));
+            setPreferredSize(new Dimension(420, 50));
             setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             addMouseListener(new java.awt.event.MouseAdapter() {

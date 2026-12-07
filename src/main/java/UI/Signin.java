@@ -5,7 +5,9 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GridLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.util.Arrays;
 import java.util.regex.Pattern;
 import javax.swing.JButton;
@@ -37,40 +39,34 @@ public class Signin extends JPanel {
         this.alIniciarSesion = alIniciarSesion;
         setOpaque(true);
         setBackground(Color.WHITE);
-        setLayout(new javax.swing.BoxLayout(this, javax.swing.BoxLayout.Y_AXIS));
-        setPreferredSize(new Dimension(360, 570));
+        setLayout(new GridBagLayout());
+        setPreferredSize(new Dimension(420, 600));
 
         JLabel titulo = new JLabel("Crea tu cuenta");
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 30));
         titulo.setForeground(EstiloAplicacion.TINTA);
-        titulo.setAlignmentX(LEFT_ALIGNMENT);
 
         JLabel subtitulo = new JLabel("Tus próximos viajes empiezan aquí.");
         subtitulo.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         subtitulo.setForeground(new Color(105, 119, 139));
-        subtitulo.setAlignmentX(LEFT_ALIGNMENT);
 
         configurarEntrada(txtContraseña);
         txtContraseña.setToolTipText("Contraseña");
 
-        add(titulo);
-        add(javax.swing.Box.createVerticalStrut(7));
-        add(subtitulo);
-        add(javax.swing.Box.createVerticalStrut(22));
-        add(fila(campo("CÉDULA", txtCedula), campo("NOMBRE", txtNombre)));
-        add(javax.swing.Box.createVerticalStrut(14));
-        add(fila(campo("APELLIDO", txtApellido), campo("CORREO ELECTRÓNICO", txtCorreo)));
-        add(javax.swing.Box.createVerticalStrut(14));
-        add(campo("CONTRASEÑA", txtContraseña));
-        add(javax.swing.Box.createVerticalStrut(22));
+        agregar(titulo, 0, 5);
+        agregar(subtitulo, 1, 22);
+        agregar(campo("CÉDULA", txtCedula), 2, 12);
+        agregar(campo("NOMBRE", txtNombre), 3, 12);
+        agregar(campo("APELLIDO", txtApellido), 4, 12);
+        agregar(campo("CORREO ELECTRÓNICO", txtCorreo), 5, 12);
+        agregar(campo("CONTRASEÑA", txtContraseña), 6, 20);
 
         Login.BotonPrincipal registrar = new Login.BotonPrincipal("Crear cuenta");
         registrar.addActionListener(event -> registrar());
-        add(registrar);
+        agregar(registrar, 7, 10);
 
-        JPanel pie = new JPanel(new GridLayout(1, 2, 0, 0));
+        JPanel pie = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
         pie.setOpaque(false);
-        pie.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         JLabel pregunta = new JLabel("¿Ya tienes cuenta?");
         pregunta.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         pregunta.setForeground(new Color(105, 119, 139));
@@ -85,7 +81,18 @@ public class Signin extends JPanel {
         iniciar.addActionListener(event -> alIniciarSesion.run());
         pie.add(pregunta);
         pie.add(iniciar);
-        add(pie);
+        agregar(pie, 8, 0);
+    }
+
+    private void agregar(java.awt.Component componente, int fila, int espacioInferior) {
+        GridBagConstraints restricciones = new GridBagConstraints();
+        restricciones.gridx = 0;
+        restricciones.gridy = fila;
+        restricciones.weightx = 1;
+        restricciones.fill = GridBagConstraints.HORIZONTAL;
+        restricciones.anchor = GridBagConstraints.WEST;
+        restricciones.insets = new Insets(0, 0, espacioInferior, 0);
+        add(componente, restricciones);
     }
 
     private void registrar() {
@@ -154,24 +161,13 @@ public class Signin extends JPanel {
         entrada.setForeground(EstiloAplicacion.TINTA);
         entrada.setBackground(new Color(249, 251, 254));
         entrada.setBorder(Login.bordeCampo());
-        entrada.setPreferredSize(new Dimension(160, 44));
-    }
-
-    private static JPanel fila(JPanel izquierda, JPanel derecha) {
-        JPanel fila = new JPanel(new GridLayout(1, 2, 14, 0));
-        fila.setOpaque(false);
-        fila.setMaximumSize(new Dimension(Integer.MAX_VALUE, 72));
-        fila.setAlignmentX(LEFT_ALIGNMENT);
-        fila.add(izquierda);
-        fila.add(derecha);
-        return fila;
+        entrada.setPreferredSize(new Dimension(420, 44));
     }
 
     private static JPanel campo(String rotulo, JTextField entrada) {
         JPanel panel = new JPanel(new BorderLayout(0, 7));
         panel.setOpaque(false);
         panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 72));
-        panel.setAlignmentX(LEFT_ALIGNMENT);
         JLabel etiqueta = new JLabel(rotulo);
         etiqueta.setFont(new Font("Segoe UI", Font.BOLD, 12));
         etiqueta.setForeground(new Color(80, 96, 118));

@@ -28,6 +28,13 @@ public class BusquedaPorHorario extends javax.swing.JFrame {
         setResizable(false);//Hacemos que la ventana no pueda ser redimensionada
         setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
         initComponents();
+        Formulario vista = Formulario.ventana(this,"Buscar por fecha",760,465);
+        vista.titulo("Salida");
+        vista.grupo("Día/Mes/Año",cmbDia,cmbMes,cmbAño);
+        vista.titulo("Llegada");
+        vista.grupo("Día/Mes/Año",cmbDia1,cmbMes1,cmbAño1);
+        vista.grupo("Aplicar fechas",btnConfirmar);
+        vista.espacio();
         ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
         setIconImage(imagen.getImage());
         

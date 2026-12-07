@@ -232,7 +232,7 @@ public class VistaPrincipal extends JFrame {
         protected void paintComponent(Graphics graphics) {
             Graphics2D g = (Graphics2D) graphics.create();
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setPaint(new GradientPaint(0, 0, new Color(18, 49, 87), getWidth(), getHeight(), new Color(37, 99, 235)));
+            g.setPaint(new GradientPaint(0, 0, new Color(18, 49, 87), getWidth(), getHeight(), new Color(0, 107, 119)));
             g.fillRoundRect(0, 0, getWidth(), getHeight(), 30, 30);
             g.dispose();
         }

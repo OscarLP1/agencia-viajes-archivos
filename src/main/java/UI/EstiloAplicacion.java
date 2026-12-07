@@ -29,7 +29,7 @@ import javax.swing.plaf.nimbus.NimbusLookAndFeel;
 public final class EstiloAplicacion {
 
     public static final Color TINTA = new Color(29, 40, 64);
-    public static final Color AZUL = new Color(37, 99, 235);
+    public static final Color AZUL = new Color(0, 107, 119);
     public static final Color TURQUESA = new Color(13, 148, 136);
     public static final Color FONDO = new Color(246, 248, 252);
     public static final Color SUPERFICIE = Color.WHITE;
@@ -103,7 +103,7 @@ public final class EstiloAplicacion {
             AWTEventListener escuchaVentanas = event -> {
                 if (event instanceof WindowEvent ventana
                         && ventana.getID() == WindowEvent.WINDOW_OPENED
-                        && !(ventana.getWindow() instanceof VistaPrincipal)) {
+                        && !(ventana.getWindow() instanceof VistaPrincipal) && !(ventana.getWindow() instanceof OpcionesSeleccionarUno)) {
                     SwingUtilities.invokeLater(() -> aplicarA(ventana.getWindow()));
                 }
             };
@@ -136,8 +136,26 @@ public final class EstiloAplicacion {
             boton.setFont(new Font("Segoe UI", Font.BOLD, 14));
             boolean secundario = Boolean.TRUE.equals(boton.getClientProperty("secundario"));
             boton.setForeground(secundario ? TINTA : SUPERFICIE);
-            boton.setBackground(secundario ? new Color(227,237,252) : AZUL);
-            boton.setFocusPainted(false);
+            boton.setBackground(secundario ? new Color(225,241,240) : AZUL);
+            boton.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+                @Override public void paint(java.awt.Graphics g, JComponent c) {
+                    var dibujo = (java.awt.Graphics2D) g.create();
+                    dibujo.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                            java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                    Color base = boton.getBackground();
+                    dibujo.setColor(boton.getModel().isPressed() ? base.darker()
+                            : boton.getModel().isRollover() ? (secundario ? new Color(201,229,228) : new Color(0,83,95)) : base);
+                    dibujo.fillRoundRect(0,0,c.getWidth(),c.getHeight(),16,16);
+                    if (boton.hasFocus()) {
+                        dibujo.setColor(boton.getForeground());
+                        dibujo.drawRoundRect(3,3,c.getWidth()-7,c.getHeight()-7,12,12);
+                    }
+                    super.paint(dibujo,c);
+                    dibujo.dispose();
+                }
+            });
+            boton.setOpaque(false);
+            boton.setRolloverEnabled(true);
             boton.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
             boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
         } else if (componente instanceof JLabel etiqueta
@@ -146,6 +164,7 @@ public final class EstiloAplicacion {
             int tamaño = Math.max(13, Math.min(32, fuente.getSize()));
             etiqueta.setFont(new Font("Segoe UI", fuente.getStyle(), tamaño));
         } else if (componente instanceof JTable tabla) {
+            tabla.setShowVerticalLines(false);
             tabla.setFont(new Font("Segoe UI", Font.PLAIN, 13));
             tabla.setRowHeight(Math.max(tabla.getRowHeight(), 30));
             tabla.setForeground(TINTA);

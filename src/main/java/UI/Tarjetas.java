@@ -31,6 +31,11 @@ public class Tarjetas extends javax.swing.JFrame {
     public Tarjetas() {
         agencia = new AgenciaDeViajes();
         initComponents();
+        Formulario vista = Formulario.ventana(this,"Nueva tarjeta",580,420);
+        vista.grupo("Número de tarjeta/Código de seguridad",txtNumeroTarjeta,txtCodigoSeguridad);
+        vista.grupo("Mes de vencimiento/Año de vencimiento",cmbMes,txtAño);
+        vista.grupo("Guardar tarjeta/Limpiar",btnAñadir,btnLimpiar);
+        vista.espacio();
         AbstractDocument document3 = (AbstractDocument) txtNumeroTarjeta.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");

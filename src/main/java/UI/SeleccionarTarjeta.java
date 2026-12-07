@@ -33,6 +33,9 @@ public class SeleccionarTarjeta extends javax.swing.JFrame {
     public SeleccionarTarjeta() {
         agencia = new AgenciaDeViajes();
         initComponents();
+        Formulario vista = Formulario.ventana(this,"Elegir tarjeta",760,470);
+        vista.tabla("Tarjetas guardadas",jScrollPane1);
+        vista.grupo("Usar tarjeta",btnSeleccionar);
         cargarTabla();
         ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
         setIconImage(imagen.getImage());

@@ -32,6 +32,10 @@ public class BusquedaPorTarifa extends javax.swing.JFrame {
         setResizable(false);//Hacemos que la ventana no pueda ser redimensionada
         setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
         initComponents();
+        Formulario vista = Formulario.ventana(this,"Buscar por tarifa",560,300);
+        vista.grupo("Precio mínimo/Precio máximo",txtPrecioMinimo,txtPrecioMaximo);
+        vista.grupo("Aplicar tarifa",btnConfirmar);
+        vista.espacio();
         AbstractDocument document3 = (AbstractDocument) txtPrecioMinimo.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         AbstractDocument document4 = (AbstractDocument) txtPrecioMaximo.getDocument();

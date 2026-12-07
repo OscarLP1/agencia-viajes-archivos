@@ -35,6 +35,16 @@ public class Admin extends javax.swing.JFrame {
         setResizable(false);//Hacemos que la ventana no pueda ser redimensionada
         setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
         initComponents();
+        Formulario vista = Formulario.ventana(this,"Nuevo vuelo",1160,720);
+        vista.titulo("Ruta y tarifa");
+        vista.grupo("ID/Aerolínea/Origen/Destino",txtId,txtNombreAerolinea,txtOrigen,txtDestino);
+        vista.grupo("Tipo de vuelo/Estado/Precio",cmbTipoVuelo,cmbEstado,txtPrecio);
+        vista.titulo("Salida");
+        vista.grupo("Día/Mes/Año/Hora/Minuto",cmbDia,cmbMes,cmbAño,cmbHoraSalida,cmbMinutos);
+        vista.titulo("Llegada");
+        vista.grupo("Día/Mes/Año/Hora/Minuto",cmbDiaLlegada,cmbMesLlegada,cmbAñoLlegada,cmbHoraLlegada,cmbMinutosLlegada);
+        vista.grupo("Guardar vuelo",btnIngresar);
+        vista.espacio();
         
         AbstractDocument document3 = (AbstractDocument) txtPrecio.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());

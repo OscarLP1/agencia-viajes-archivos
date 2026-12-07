@@ -36,7 +36,7 @@ import logica.Vuelo;
 public class OpcionesSeleccionarUno extends JFrame {
 
     private static final Color TINTA = new Color(29, 40, 64);
-    private static final Color AZUL = new Color(37, 99, 235);
+    private static final Color AZUL = new Color(0, 107, 119);
     private static final Color FONDO = new Color(245, 248, 252);
     private static final Color TEXTO_SECUNDARIO = new Color(103, 119, 141);
 
@@ -163,6 +163,17 @@ public class OpcionesSeleccionarUno extends JFrame {
         pieCompleto.setOpaque(false);
         pieCompleto.add(pie, BorderLayout.CENTER);
         pieCompleto.add(salir, BorderLayout.SOUTH);
+        salir.setToolTipText("Cerrar sesión");
+        barraLateral.addComponentListener(new ComponentAdapter() {
+            @Override public void componentResized(ComponentEvent e) {
+                boolean estrecha = barraLateral.getWidth() < 150;
+                marca.setText(estrecha ? "MV" : "MARACAIBO");
+                subtituloMarca.setVisible(!estrecha);
+                seccion.setVisible(!estrecha);
+                pie.setVisible(!estrecha);
+                salir.setText(estrecha ? "Salir" : "Cerrar sesión");
+            }
+        });
         barraLateral.add(pieCompleto, BorderLayout.SOUTH);
         return barraLateral;
     }
@@ -285,7 +296,7 @@ public class OpcionesSeleccionarUno extends JFrame {
             protected void paintComponent(Graphics graphics) {
                 Graphics2D g = (Graphics2D) graphics.create();
                 g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g.setPaint(new GradientPaint(0, 0, new Color(20, 54, 92), getWidth(), getHeight(), new Color(37, 99, 235)));
+                g.setPaint(new GradientPaint(0, 0, new Color(20, 54, 92), getWidth(), getHeight(), new Color(0, 107, 119)));
                 g.fillRoundRect(0, 0, getWidth(), getHeight(), 24, 24);
                 g.dispose();
             }

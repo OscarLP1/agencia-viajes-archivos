@@ -35,6 +35,9 @@ final class Formulario extends JPanel {
         JLabel label = new JLabel(texto);
         label.setFont(new Font("Segoe UI",Font.BOLD,17));
         label.setForeground(TINTA);
+        label.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0,3,0,0,TURQUESA),
+                BorderFactory.createEmptyBorder(2,10,2,0)));
         fila(label,0);
     }
 
@@ -89,7 +92,13 @@ final class Formulario extends JPanel {
                 }
             }
         });
-        fila(grupo,0);
+        if (acciones && controles.length == 1) {
+            JPanel pie = new JPanel(new BorderLayout());
+            pie.setOpaque(false);
+            controles[0].setPreferredSize(new Dimension(208,42));
+            pie.add(controles[0],BorderLayout.EAST);
+            fila(pie,0);
+        } else fila(grupo,0);
     }
 
     void tabla(String nombre, JScrollPane scroll) {
@@ -111,6 +120,40 @@ final class Formulario extends JPanel {
                         ? JTable.AUTO_RESIZE_OFF : JTable.AUTO_RESIZE_ALL_COLUMNS);
             }
         });
+        fila(scroll,1);
+    }
+
+    static Formulario ventana(JFrame frame, String titulo, int ancho, int alto) {
+        JPanel pagina = new JPanel();
+        Formulario vista = new Formulario(pagina);
+        JScrollPane scroll = new JScrollPane(pagina);
+        scroll.getVerticalScrollBar().setUnitIncrement(24);
+        JPanel fondo = new JPanel(new BorderLayout(0,14));
+        fondo.setBorder(BorderFactory.createEmptyBorder(18,20,20,20));
+        JLabel encabezado = new JLabel(titulo);
+        encabezado.setFont(new Font("Segoe UI",Font.BOLD,23));
+        encabezado.setForeground(AZUL);
+        fondo.add(encabezado, BorderLayout.NORTH);
+        fondo.add(scroll);
+        frame.setContentPane(fondo);
+        frame.setTitle("Maracaibo Viajes · " + titulo);
+        frame.setResizable(true);
+        frame.setMinimumSize(new Dimension(400,300));
+        Rectangle pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        frame.setSize(Math.min(ancho,pantalla.width),Math.min(alto,pantalla.height));
+        frame.setLocationRelativeTo(null);
+        return vista;
+    }
+
+    void mapa(JPanel asientos) {
+        asientos.setLayout(null);
+        Rectangle limites = new Rectangle();
+        for (Component c : asientos.getComponents()) limites.add(c.getBounds());
+        asientos.setPreferredSize(new Dimension(limites.width+32,limites.height+24));
+        JPanel centro = new JPanel(new GridBagLayout());
+        centro.add(asientos);
+        JScrollPane scroll = new JScrollPane(centro);
+        scroll.setPreferredSize(new Dimension(1,290));
         fila(scroll,1);
     }
 

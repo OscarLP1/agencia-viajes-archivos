@@ -195,7 +195,7 @@ public class Login extends JPanel {
         protected void paintComponent(java.awt.Graphics graphics) {
             java.awt.Graphics2D g = (java.awt.Graphics2D) graphics.create();
             g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setColor(sobre ? new Color(29, 78, 216) : EstiloAplicacion.AZUL);
+            g.setColor(sobre ? new Color(0, 78, 90) : EstiloAplicacion.AZUL);
             g.fillRoundRect(0, 0, getWidth(), getHeight(), 16, 16);
             g.dispose();
             super.paintComponent(graphics);

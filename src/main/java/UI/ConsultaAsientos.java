@@ -33,8 +33,8 @@ public class ConsultaAsientos extends javax.swing.JFrame {
     Asiento[][] asiento;
 
     JButton[][] matriz;
-    ImageIcon ocupado= new ImageIcon("src/main/resources/sillaOcupada.png");
-    ImageIcon disponible= new ImageIcon("src/main/resources/SillaDisponible.png");
+    ImageIcon ocupado= new ImageIcon(getClass().getResource("/sillaOcupada.png"));
+    ImageIcon disponible= new ImageIcon(getClass().getResource("/SillaDisponible.png"));
     //método constructor
     public ConsultaAsientos() {
         agencia = new AgenciaDeViajes();
@@ -45,6 +45,9 @@ public class ConsultaAsientos extends javax.swing.JFrame {
         setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
         initComponents();
         cargarAsientos();
+        Formulario vista = Formulario.ventana(this,"Mapa de asientos",690,760);
+        vista.mapa(jPanel1);
+        vista.grupo("Asiento/Clase/Estado/Precio",txtAsiento,txtTipoAsiento,txtEstado,txtPrecio);
         ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
         setIconImage(imagen.getImage());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

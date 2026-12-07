@@ -113,8 +113,19 @@ public class Vuelo implements Serializable {
         this.idVuelo = idVuelo;
     }
 
+    // Las partidas antiguas pueden contener el carácter de sustitución en estas tres ciudades.
+    private static String ciudadLegible(String ciudad) {
+        if (ciudad == null) return null;
+        return switch (ciudad) {
+            case "Los �ngeles" -> "Los Ángeles";
+            case "Par�s" -> "París";
+            case "Berl�n" -> "Berlín";
+            default -> ciudad;
+        };
+    }
+
     public String getOrigen() {
-        return origen;
+        return ciudadLegible(origen);
     }
 
     public void setOrigen(String origen) {
@@ -122,7 +133,7 @@ public class Vuelo implements Serializable {
     }
 
     public String getDestino() {
-        return destino;
+        return ciudadLegible(destino);
     }
 
     public void setDestino(String destino) {

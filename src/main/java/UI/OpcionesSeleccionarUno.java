@@ -123,17 +123,17 @@ public class OpcionesSeleccionarUno extends JFrame {
         JPanel menu = new JPanel();
         menu.setOpaque(false);
         menu.setLayout(new javax.swing.BoxLayout(menu, javax.swing.BoxLayout.Y_AXIS));
-        menu.add(crearBotonNavegacion("Inicio", "/airplane.png", this::mostrarInicio));
+        menu.add(crearBotonNavegacion("Inicio", "inicio", this::mostrarInicio));
         menu.add(javax.swing.Box.createVerticalStrut(7));
-        menu.add(crearBotonNavegacion("Consultar vuelos", "/search_FILL0_wght700_GRAD200_opsz48.png", this::consultarVuelos));
+        menu.add(crearBotonNavegacion("Consultar vuelos", "buscar", this::consultarVuelos));
         menu.add(javax.swing.Box.createVerticalStrut(7));
-        menu.add(crearBotonNavegacion("Reservar vuelo", "/calendar_month_FILL0_wght700_GRAD200_opsz48.png", this::reservarVuelo));
+        menu.add(crearBotonNavegacion("Reservar vuelo", "fecha", this::reservarVuelo));
         menu.add(javax.swing.Box.createVerticalStrut(7));
-        menu.add(crearBotonNavegacion("Mis boletos", "/payments_FILL0_wght700_GRAD200_opsz48.png", this::pagarBoletos));
+        menu.add(crearBotonNavegacion("Mis boletos", "boleto", this::pagarBoletos));
         menu.add(javax.swing.Box.createVerticalStrut(7));
-        menu.add(crearBotonNavegacion("Tarjetas", "/credit_card_FILL0_wght700_GRAD200_opsz48.png", this::gestionarTarjetas));
+        menu.add(crearBotonNavegacion("Tarjetas", "tarjeta", this::gestionarTarjetas));
         menu.add(javax.swing.Box.createVerticalStrut(7));
-        menu.add(crearBotonNavegacion("Mi perfil", "/edit_FILL0_wght700_GRAD200_opsz48.png", this::editarPerfil));
+        menu.add(crearBotonNavegacion("Mi perfil", "perfil", this::editarPerfil));
         barraLateral.add(menu, BorderLayout.CENTER);
 
         JPanel pie = new JPanel(new BorderLayout(10, 0));
@@ -179,7 +179,7 @@ public class OpcionesSeleccionarUno extends JFrame {
     }
 
     private BotonNavegacion crearBotonNavegacion(String texto, String recurso, Runnable accion) {
-        BotonNavegacion boton = new BotonNavegacion(texto, cargarIcono(recurso, 22));
+        BotonNavegacion boton = new BotonNavegacion(texto, new IconoViaje(recurso,22,true));
         boton.addActionListener(event -> accion.run());
         botonesNavegacion.add(boton);
         return boton;
@@ -270,11 +270,11 @@ public class OpcionesSeleccionarUno extends JFrame {
         panelAcciones.removeAll();
         panelAcciones.setOpaque(false);
         panelAcciones.setLayout(new GridLayout(0, getWidth() < 980 ? 1 : 2, 14, 14));
-        panelAcciones.add(new TarjetaAccion("Buscar vuelos", "Compara horarios, destinos y tarifas.", "/search_FILL0_wght700_GRAD200_opsz48.png", this::consultarVuelos));
-        panelAcciones.add(new TarjetaAccion("Reservar un vuelo", "Elige tu itinerario y tus asientos.", "/calendar_month_FILL0_wght700_GRAD200_opsz48.png", this::reservarVuelo));
-        panelAcciones.add(new TarjetaAccion("Pagar boletos", "Continúa con el pago de tu reserva.", "/payments_FILL0_wght700_GRAD200_opsz48.png", this::pagarBoletos));
-        panelAcciones.add(new TarjetaAccion("Mis tarjetas", "Administra tus métodos de pago.", "/credit_card_FILL0_wght700_GRAD200_opsz48.png", this::gestionarTarjetas));
-        panelAcciones.add(new TarjetaAccion("Mi perfil", "Revisa o actualiza tus datos.", "/edit_FILL0_wght700_GRAD200_opsz48.png", this::editarPerfil));
+        panelAcciones.add(new TarjetaAccion("Buscar vuelos", "Compara horarios, destinos y tarifas.", "buscar", this::consultarVuelos));
+        panelAcciones.add(new TarjetaAccion("Reservar un vuelo", "Elige tu itinerario y tus asientos.", "fecha", this::reservarVuelo));
+        panelAcciones.add(new TarjetaAccion("Pagar boletos", "Continúa con el pago de tu reserva.", "boleto", this::pagarBoletos));
+        panelAcciones.add(new TarjetaAccion("Mis tarjetas", "Administra tus métodos de pago.", "tarjeta", this::gestionarTarjetas));
+        panelAcciones.add(new TarjetaAccion("Mi perfil", "Revisa o actualiza tus datos.", "perfil", this::editarPerfil));
         fila.gridy = 3;
         fila.insets = new java.awt.Insets(0, 0, 0, 0);
         contenido.add(panelAcciones, fila);
@@ -525,7 +525,7 @@ public class OpcionesSeleccionarUno extends JFrame {
         private final String textoCompleto;
         private boolean compacto;
 
-        private BotonNavegacion(String texto, ImageIcon icono) {
+        private BotonNavegacion(String texto, javax.swing.Icon icono) {
             super(texto, icono);
             textoCompleto = texto;
             setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -557,7 +557,7 @@ public class OpcionesSeleccionarUno extends JFrame {
             super("<html><div style='width:230px'><b style='font-size:14px;color:#1d2840'>" + titulo
                     + "</b><br><span style='color:#67778d'>" + descripcion
                     + "</span><br><br><span style='color:#2563eb'><b>Abrir  →</b></span></div></html>",
-                    cargarIcono(recurso, 30));
+                    new IconoViaje(recurso,30,false));
             setHorizontalAlignment(SwingConstants.LEFT);
             setVerticalAlignment(SwingConstants.CENTER);
             setIconTextGap(16);

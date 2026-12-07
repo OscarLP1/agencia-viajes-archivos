@@ -42,8 +42,8 @@ public class AsientosMatriz extends javax.swing.JFrame {
     int columnaAsiento = -1;
     JButton[][] matriz;
     double acumulado = 0;
-    ImageIcon ocupado= new ImageIcon(getClass().getResource("/sillaOcupada.png"));
-    ImageIcon disponible= new ImageIcon(getClass().getResource("/SillaDisponible.png"));
+    javax.swing.Icon ocupado = new IconoViaje("ocupado",20,false);
+    javax.swing.Icon disponible = new IconoViaje("libre",20,false);
     //método constructor
     public AsientosMatriz() {
         agencia = new AgenciaDeViajes();

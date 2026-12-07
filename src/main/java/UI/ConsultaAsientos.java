@@ -33,8 +33,8 @@ public class ConsultaAsientos extends javax.swing.JFrame {
     Asiento[][] asiento;
 
     JButton[][] matriz;
-    ImageIcon ocupado= new ImageIcon(getClass().getResource("/sillaOcupada.png"));
-    ImageIcon disponible= new ImageIcon(getClass().getResource("/SillaDisponible.png"));
+    javax.swing.Icon ocupado = new IconoViaje("ocupado",20,false);
+    javax.swing.Icon disponible = new IconoViaje("libre",20,false);
     //método constructor
     public ConsultaAsientos() {
         agencia = new AgenciaDeViajes();

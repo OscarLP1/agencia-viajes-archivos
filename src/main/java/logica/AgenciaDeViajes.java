@@ -421,7 +421,7 @@ public class AgenciaDeViajes implements Serializable {
         try
         {
             archivo = new File ("BaseDatos.txt");
-            fr = new FileReader (archivo);
+            fr = new FileReader(archivo, java.nio.charset.StandardCharsets.ISO_8859_1);
             br = new BufferedReader(fr);
             String linea ="";
             int x=0;

@@ -1,412 +1,564 @@
-/************************************************************************
-* Palabra de honor:
-* - No he discutido ni mostrado el código de mi programa con alguien que no sea mi *compañero,
-Profesor o con el monitor asignado a este curso.
-* 
-* - No he utilizado código obtenido de otro u otros estudiantes,
-* O cualquier otra fuente no autorizada, ya sea modificado o sin modificar.
-*  Si cualquier código o documentación utilizada en mi programa
-* Fue obtenido de otra fuente, tal como un libro de texto, notas del curso o Internet
-* debe ser claramente señalado con una cita apropiada en
-* los comentarios de mi programa.
-*  Oscar Alberto Lozano Posso 0222120012
-*  Juan Camilo Caro Rodriguez 0222121001
-*************************************************************************/
 package UI;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Rectangle;
+import java.awt.RenderingHints;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.Scrollable;
+import javax.swing.SwingConstants;
 import logica.AgenciaDeViajes;
 import logica.TarjetaCredito;
 import logica.Usuario;
 import logica.Vuelo;
 
+/** Dashboard del cliente y punto de entrada a las funciones de viaje. */
+public class OpcionesSeleccionarUno extends JFrame {
 
-public class OpcionesSeleccionarUno extends javax.swing.JFrame {
+    private static final Color TINTA = new Color(29, 40, 64);
+    private static final Color AZUL = new Color(37, 99, 235);
+    private static final Color FONDO = new Color(245, 248, 252);
+    private static final Color TEXTO_SECUNDARIO = new Color(103, 119, 141);
 
-    AgenciaDeViajes agencia;
-    ArrayList<Vuelo> listaVuelos;
+    private final AgenciaDeViajes agencia = new AgenciaDeViajes();
+    private final List<BotonNavegacion> botonesNavegacion = new ArrayList<>();
+    private final JPanel barraLateral = new JPanel();
+    private final JPanel areaTrabajo = new JPanel(new BorderLayout());
+    private final JPanel panelAcciones = new JPanel();
+    private final JLabel tituloBarra = new JLabel();
+    private final JLabel nombreBarra = new JLabel();
+    private final JLabel avatarBarra = new JLabel("V", SwingConstants.CENTER);
+    private final JLabel nombreLateral = new JLabel("Viajero");
+    private final JLabel avatarLateral = new JLabel("V", SwingConstants.CENTER);
+    private String nombreCompleto = "Viajero";
+    private String nombreCorto = "Viajero";
+    private String iniciales = "V";
+    private ArrayList<Vuelo> listaVuelos = new ArrayList<>();
+
     public OpcionesSeleccionarUno() {
-        agencia = new AgenciaDeViajes();
-        listaVuelos = new ArrayList<Vuelo>();
-        setResizable(false);//Hacemos que la ventana no pueda ser redimensionada
-        setMaximumSize(new Dimension(400, 500));//Asignamos su tamaño
-        initComponents();
+        super("Maracaibo Viajes · Panel de viajero");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setMinimumSize(new Dimension(680, 560));
+
         cargarUsuarioActualInfo();
-        ImageIcon imagen = new ImageIcon("src/main/resources/Maracaibo.png");
-        setIconImage(imagen.getImage());
+        construirInterfaz();
+
+        Dimension pantalla = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds().getSize();
+        setSize(Math.max(680, Math.min(1240, pantalla.width - 24)),
+                Math.max(560, Math.min(820, pantalla.height - 24)));
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent event) {
+                ajustarResponsive();
+            }
+        });
+        ajustarResponsive();
+        setLocationRelativeTo(null);
     }
 
+    private void construirInterfaz() {
+        JPanel shell = new JPanel(new BorderLayout());
+        shell.setBackground(FONDO);
+        shell.add(construirBarraLateral(), BorderLayout.WEST);
+        shell.add(construirAreaPrincipal(), BorderLayout.CENTER);
+        setContentPane(shell);
 
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    private void initComponents() {
-
-        jPanel4 = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
-        txtConsulta = new javax.swing.JLabel();
-        txtSalir = new javax.swing.JLabel();
-        txtImagen = new javax.swing.JLabel();
-        txtReserva = new javax.swing.JLabel();
-        txtPagoBoleto = new javax.swing.JLabel();
-        txtTarjeta = new javax.swing.JLabel();
-        txtEditar = new javax.swing.JLabel();
-        txtUsuario = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        panPrincipal = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setSize(getSize());
-
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        txtConsulta.setBackground(new java.awt.Color(153, 204, 255));
-        txtConsulta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtConsulta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/search_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
-        txtConsulta.setText("       Consultar");
-        txtConsulta.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        txtConsulta.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtConsultaMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                txtConsultaMousePressed(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                txtConsultaMouseReleased(evt);
-            }
-        });
-        jPanel5.add(txtConsulta, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 240, 60));
-
-        txtSalir.setBackground(new java.awt.Color(153, 204, 255));
-        txtSalir.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
-        txtSalir.setText("       Cerrar Sesión");
-        txtSalir.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        txtSalir.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtSalirMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                txtSalirMousePressed(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                txtSalirMouseReleased(evt);
-            }
-        });
-        jPanel5.add(txtSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 450, 240, 60));
-
-        txtImagen.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/user.png"))); // NOI18N
-        jPanel5.add(txtImagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 80, 80));
-
-        txtReserva.setBackground(new java.awt.Color(153, 204, 255));
-        txtReserva.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtReserva.setIcon(new javax.swing.ImageIcon(getClass().getResource("/calendar_month_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
-        txtReserva.setText("      Reservar Vuelo");
-        txtReserva.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        txtReserva.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtReservaMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                txtReservaMousePressed(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                txtReservaMouseReleased(evt);
-            }
-        });
-        jPanel5.add(txtReserva, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 240, 60));
-
-        txtPagoBoleto.setBackground(new java.awt.Color(153, 204, 255));
-        txtPagoBoleto.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtPagoBoleto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/payments_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
-        txtPagoBoleto.setText("      Pago de Boletos");
-        txtPagoBoleto.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        txtPagoBoleto.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtPagoBoletoMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                txtPagoBoletoMousePressed(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                txtPagoBoletoMouseReleased(evt);
-            }
-        });
-        jPanel5.add(txtPagoBoleto, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 240, 60));
-
-        txtTarjeta.setBackground(new java.awt.Color(153, 204, 255));
-        txtTarjeta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtTarjeta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/credit_card_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
-        txtTarjeta.setText("      Tarjeta Credito");
-        txtTarjeta.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        txtTarjeta.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtTarjetaMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                txtTarjetaMousePressed(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                txtTarjetaMouseReleased(evt);
-            }
-        });
-        jPanel5.add(txtTarjeta, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 240, 60));
-
-        txtEditar.setBackground(new java.awt.Color(153, 204, 255));
-        txtEditar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/edit_FILL0_wght700_GRAD200_opsz48.png"))); // NOI18N
-        txtEditar.setText("      Editar Información");
-        txtEditar.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        txtEditar.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtEditarMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                txtEditarMousePressed(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                txtEditarMouseReleased(evt);
-            }
-        });
-        jPanel5.add(txtEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 390, 240, 60));
-
-        txtUsuario.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        txtUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtUsuario.setText("Nombre del Usuario");
-        jPanel5.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 240, 40));
-
-        jLabel1.setBackground(new java.awt.Color(124, 181, 238));
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagen2.png"))); // NOI18N
-        jLabel1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(136, 191, 246)));
-        jPanel5.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 0, 250, 670));
-
-        jPanel4.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 240, 670));
-
-        panPrincipal.setBackground(new java.awt.Color(255, 255, 255));
-        panPrincipal.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), null));
-
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/undraw_Airport_re_oqk1.png"))); // NOI18N
-
-        javax.swing.GroupLayout panPrincipalLayout = new javax.swing.GroupLayout(panPrincipal);
-        panPrincipal.setLayout(panPrincipalLayout);
-        panPrincipalLayout.setHorizontalGroup(
-            panPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panPrincipalLayout.createSequentialGroup()
-                .addGap(0, 85, Short.MAX_VALUE)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 851, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-        panPrincipalLayout.setVerticalGroup(
-            panPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 666, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(panPrincipal, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 0, 940, 670));
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-
-        pack();
-    }// </editor-fold>//GEN-END:initComponents
-
-    private void txtConsultaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtConsultaMouseClicked
-        ConsultarVuelos panel = new ConsultarVuelos();
-        cargarPanel(panel);
-    }//GEN-LAST:event_txtConsultaMouseClicked
-
-    private void txtSalirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtSalirMouseClicked
-        dispose();
-    }//GEN-LAST:event_txtSalirMouseClicked
-
-    private void txtTarjetaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtTarjetaMouseClicked
-        TarjetasCredito panel = new TarjetasCredito();
-        cargarPanel(panel);
-    }//GEN-LAST:event_txtTarjetaMouseClicked
-
-    private void txtReservaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtReservaMouseClicked
-        //Antes de entrar al JPanel de reserva lo que se hace es borrar la información de reservas que no hayan sido completadas
-        borrarDatosReservaIncompleta();
-        
-        //luego se vacia el archivo que tiene los datos de los vuelos agregados en la lista de compra de usuario
-        try {
-            FileWriter fileWriter = new FileWriter("vuelosagregados.ser");
-            fileWriter.write(""); // Escribir una cadena vacía para borrar el contenido
-            fileWriter.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+        URL icono = getClass().getResource("/Maracaibo.png");
+        if (icono != null) {
+            setIconImage(new ImageIcon(icono).getImage());
         }
-        
-        //finalmente se llama al JPanel de reservas para que se muestre en pantalla
-        ReservarVuelos panel = new ReservarVuelos();
-        //este metodo es polimorfico porque recibe un panel de diferentes tipo y los muestra en tiempo de ejecución
-        cargarPanel(panel);
-    }//GEN-LAST:event_txtReservaMouseClicked
+        mostrarInicio();
+    }
 
-    private void txtPagoBoletoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPagoBoletoMouseClicked
-        TarjetaCredito tarjetaActual = null;
-        
-        agencia.guardarTarjetaActual(tarjetaActual);
-        PagoDeBoletos panel = new PagoDeBoletos();
-        cargarPanel(panel);
-    }//GEN-LAST:event_txtPagoBoletoMouseClicked
+    private JPanel construirBarraLateral() {
+        barraLateral.setLayout(new BorderLayout());
+        barraLateral.setBackground(new Color(17, 37, 64));
+        barraLateral.setBorder(BorderFactory.createEmptyBorder(22, 12, 16, 12));
 
-    private void txtEditarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEditarMouseClicked
-        EditarInformacion panel = new EditarInformacion();
-        cargarPanel(panel);
-    }//GEN-LAST:event_txtEditarMouseClicked
+        JPanel parteSuperior = new JPanel();
+        parteSuperior.setOpaque(false);
+        parteSuperior.setLayout(new javax.swing.BoxLayout(parteSuperior, javax.swing.BoxLayout.Y_AXIS));
 
-    private void txtConsultaMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtConsultaMousePressed
-        txtConsulta.setOpaque(true);
-        txtConsulta.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-        
-    }//GEN-LAST:event_txtConsultaMousePressed
+        JLabel marca = new JLabel("MARACAIBO");
+        marca.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        marca.setForeground(Color.WHITE);
+        marca.setAlignmentX(LEFT_ALIGNMENT);
+        JLabel subtituloMarca = new JLabel("VIAJES  ·  TU ESPACIO");
+        subtituloMarca.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        subtituloMarca.setForeground(new Color(169, 190, 217));
+        subtituloMarca.setAlignmentX(LEFT_ALIGNMENT);
+        parteSuperior.add(marca);
+        parteSuperior.add(javax.swing.Box.createVerticalStrut(4));
+        parteSuperior.add(subtituloMarca);
+        parteSuperior.add(javax.swing.Box.createVerticalStrut(30));
 
-    private void txtConsultaMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtConsultaMouseReleased
-        txtConsulta.setOpaque(false);
-        txtConsulta.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtConsultaMouseReleased
+        JLabel seccion = new JLabel("MENÚ PRINCIPAL");
+        seccion.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        seccion.setForeground(new Color(151, 171, 198));
+        seccion.setAlignmentX(LEFT_ALIGNMENT);
+        parteSuperior.add(seccion);
+        parteSuperior.add(javax.swing.Box.createVerticalStrut(10));
+        barraLateral.add(parteSuperior, BorderLayout.NORTH);
 
-    private void txtReservaMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtReservaMousePressed
-        txtReserva.setOpaque(true);
-        txtReserva.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtReservaMousePressed
+        JPanel menu = new JPanel();
+        menu.setOpaque(false);
+        menu.setLayout(new javax.swing.BoxLayout(menu, javax.swing.BoxLayout.Y_AXIS));
+        menu.add(crearBotonNavegacion("Inicio", "/airplane.png", this::mostrarInicio));
+        menu.add(javax.swing.Box.createVerticalStrut(7));
+        menu.add(crearBotonNavegacion("Consultar vuelos", "/search_FILL0_wght700_GRAD200_opsz48.png", this::consultarVuelos));
+        menu.add(javax.swing.Box.createVerticalStrut(7));
+        menu.add(crearBotonNavegacion("Reservar vuelo", "/calendar_month_FILL0_wght700_GRAD200_opsz48.png", this::reservarVuelo));
+        menu.add(javax.swing.Box.createVerticalStrut(7));
+        menu.add(crearBotonNavegacion("Mis boletos", "/payments_FILL0_wght700_GRAD200_opsz48.png", this::pagarBoletos));
+        menu.add(javax.swing.Box.createVerticalStrut(7));
+        menu.add(crearBotonNavegacion("Tarjetas", "/credit_card_FILL0_wght700_GRAD200_opsz48.png", this::gestionarTarjetas));
+        menu.add(javax.swing.Box.createVerticalStrut(7));
+        menu.add(crearBotonNavegacion("Mi perfil", "/edit_FILL0_wght700_GRAD200_opsz48.png", this::editarPerfil));
+        barraLateral.add(menu, BorderLayout.CENTER);
 
-    private void txtReservaMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtReservaMouseReleased
-        txtReserva.setOpaque(false);
-        txtReserva.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtReservaMouseReleased
+        JPanel pie = new JPanel(new BorderLayout(10, 0));
+        pie.setOpaque(false);
+        avatarLateral.setOpaque(true);
+        avatarLateral.setBackground(new Color(43, 81, 127));
+        avatarLateral.setForeground(Color.WHITE);
+        avatarLateral.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        avatarLateral.setPreferredSize(new Dimension(38, 38));
+        avatarLateral.setBorder(BorderFactory.createLineBorder(new Color(90, 126, 169), 1, true));
+        nombreLateral.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        nombreLateral.setForeground(Color.WHITE);
+        pie.add(avatarLateral, BorderLayout.WEST);
+        pie.add(nombreLateral, BorderLayout.CENTER);
 
-    private void txtPagoBoletoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPagoBoletoMousePressed
-        txtPagoBoleto.setOpaque(true);
-        txtPagoBoleto.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtPagoBoletoMousePressed
+        JButton salir = new JButton("Cerrar sesión");
+        salir.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        salir.setForeground(new Color(205, 218, 235));
+        salir.setHorizontalAlignment(SwingConstants.LEFT);
+        salir.setBorder(BorderFactory.createEmptyBorder(12, 2, 2, 2));
+        salir.setContentAreaFilled(false);
+        salir.setFocusPainted(false);
+        salir.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        salir.addActionListener(event -> dispose());
 
-    private void txtPagoBoletoMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPagoBoletoMouseReleased
-        txtPagoBoleto.setOpaque(false);
-        txtPagoBoleto.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtPagoBoletoMouseReleased
+        JPanel pieCompleto = new JPanel(new BorderLayout(0, 8));
+        pieCompleto.setOpaque(false);
+        pieCompleto.add(pie, BorderLayout.CENTER);
+        pieCompleto.add(salir, BorderLayout.SOUTH);
+        barraLateral.add(pieCompleto, BorderLayout.SOUTH);
+        return barraLateral;
+    }
 
-    private void txtTarjetaMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtTarjetaMousePressed
-        txtTarjeta.setOpaque(true);
-        txtTarjeta.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtTarjetaMousePressed
+    private BotonNavegacion crearBotonNavegacion(String texto, String recurso, Runnable accion) {
+        BotonNavegacion boton = new BotonNavegacion(texto, cargarIcono(recurso, 22));
+        boton.addActionListener(event -> accion.run());
+        botonesNavegacion.add(boton);
+        return boton;
+    }
 
-    private void txtTarjetaMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtTarjetaMouseReleased
-        txtTarjeta.setOpaque(false);
-        txtTarjeta.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtTarjetaMouseReleased
+    private JPanel construirAreaPrincipal() {
+        JPanel area = new JPanel(new BorderLayout());
+        area.setBackground(FONDO);
+        area.add(construirBarraSuperior(), BorderLayout.NORTH);
+        area.add(areaTrabajo, BorderLayout.CENTER);
+        return area;
+    }
 
-    private void txtEditarMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEditarMousePressed
-        txtEditar.setOpaque(true);
-        txtEditar.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtEditarMousePressed
+    private JPanel construirBarraSuperior() {
+        JPanel barra = new JPanel(new BorderLayout(12, 0));
+        barra.setBackground(Color.WHITE);
+        barra.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(229, 235, 243)),
+                BorderFactory.createEmptyBorder(14, 26, 14, 28)));
 
-    private void txtEditarMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEditarMouseReleased
-        txtEditar.setOpaque(false);
-        txtEditar.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtEditarMouseReleased
+        JPanel textos = new JPanel();
+        textos.setOpaque(false);
+        textos.setLayout(new javax.swing.BoxLayout(textos, javax.swing.BoxLayout.Y_AXIS));
+        tituloBarra.setText("¡Hola, " + nombreCorto + "!");
+        tituloBarra.setFont(new Font("Segoe UI", Font.BOLD, 19));
+        tituloBarra.setForeground(TINTA);
+        JLabel ayuda = new JLabel("¿Listo para planear tu próximo viaje?");
+        ayuda.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        ayuda.setForeground(TEXTO_SECUNDARIO);
+        textos.add(tituloBarra);
+        textos.add(javax.swing.Box.createVerticalStrut(2));
+        textos.add(ayuda);
+        barra.add(textos, BorderLayout.WEST);
 
-    private void txtSalirMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtSalirMousePressed
-        txtSalir.setOpaque(true);
-        txtSalir.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtSalirMousePressed
+        JPanel perfil = new JPanel(new BorderLayout(10, 0));
+        perfil.setOpaque(false);
+        JPanel nombreYCorreo = new JPanel();
+        nombreYCorreo.setOpaque(false);
+        nombreYCorreo.setLayout(new javax.swing.BoxLayout(nombreYCorreo, javax.swing.BoxLayout.Y_AXIS));
+        nombreBarra.setText(nombreCompleto);
+        nombreBarra.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        nombreBarra.setForeground(TINTA);
+        JLabel estado = new JLabel("Pasajero");
+        estado.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        estado.setForeground(TEXTO_SECUNDARIO);
+        nombreYCorreo.add(nombreBarra);
+        nombreYCorreo.add(estado);
+        avatarBarra.setText(iniciales);
+        avatarBarra.setOpaque(true);
+        avatarBarra.setBackground(new Color(225, 236, 252));
+        avatarBarra.setForeground(AZUL);
+        avatarBarra.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        avatarBarra.setPreferredSize(new Dimension(38, 38));
+        perfil.add(nombreYCorreo, BorderLayout.CENTER);
+        perfil.add(avatarBarra, BorderLayout.EAST);
+        barra.add(perfil, BorderLayout.EAST);
+        return barra;
+    }
 
-    private void txtSalirMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtSalirMouseReleased
-        txtConsulta.setOpaque(false);
-        txtConsulta.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
-    }//GEN-LAST:event_txtSalirMouseReleased
+    private JPanel construirDashboard() {
+        PanelDesplazable contenido = new PanelDesplazable();
+        contenido.setBackground(FONDO);
+        contenido.setBorder(BorderFactory.createEmptyBorder(24, 28, 30, 28));
+        java.awt.GridBagConstraints fila = new java.awt.GridBagConstraints();
+        fila.gridx = 0;
+        fila.weightx = 1;
+        fila.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        fila.anchor = java.awt.GridBagConstraints.WEST;
+        fila.insets = new java.awt.Insets(0, 0, 24, 0);
 
+        fila.gridy = 0;
+        contenido.add(construirHero(), fila);
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel panPrincipal;
-    private javax.swing.JLabel txtConsulta;
-    private javax.swing.JLabel txtEditar;
-    private javax.swing.JLabel txtImagen;
-    private javax.swing.JLabel txtPagoBoleto;
-    private javax.swing.JLabel txtReserva;
-    private javax.swing.JLabel txtSalir;
-    private javax.swing.JLabel txtTarjeta;
-    private javax.swing.JLabel txtUsuario;
-    // End of variables declaration//GEN-END:variables
+        JLabel tituloAcciones = new JLabel("¿Qué quieres hacer hoy?");
+        tituloAcciones.setFont(new Font("Segoe UI", Font.BOLD, 21));
+        tituloAcciones.setForeground(TINTA);
+        fila.gridy = 1;
+        fila.insets = new java.awt.Insets(0, 0, 5, 0);
+        contenido.add(tituloAcciones, fila);
+
+        JLabel descripcionAcciones = new JLabel("Gestiona tu viaje desde un solo lugar.");
+        descripcionAcciones.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        descripcionAcciones.setForeground(TEXTO_SECUNDARIO);
+        fila.gridy = 2;
+        fila.insets = new java.awt.Insets(0, 0, 16, 0);
+        contenido.add(descripcionAcciones, fila);
+
+        panelAcciones.removeAll();
+        panelAcciones.setOpaque(false);
+        panelAcciones.setLayout(new GridLayout(0, getWidth() < 980 ? 1 : 2, 14, 14));
+        panelAcciones.add(new TarjetaAccion("Buscar vuelos", "Compara horarios, destinos y tarifas.", "/search_FILL0_wght700_GRAD200_opsz48.png", this::consultarVuelos));
+        panelAcciones.add(new TarjetaAccion("Reservar un vuelo", "Elige tu itinerario y tus asientos.", "/calendar_month_FILL0_wght700_GRAD200_opsz48.png", this::reservarVuelo));
+        panelAcciones.add(new TarjetaAccion("Pagar boletos", "Continúa con el pago de tu reserva.", "/payments_FILL0_wght700_GRAD200_opsz48.png", this::pagarBoletos));
+        panelAcciones.add(new TarjetaAccion("Mis tarjetas", "Administra tus métodos de pago.", "/credit_card_FILL0_wght700_GRAD200_opsz48.png", this::gestionarTarjetas));
+        panelAcciones.add(new TarjetaAccion("Mi perfil", "Revisa o actualiza tus datos.", "/edit_FILL0_wght700_GRAD200_opsz48.png", this::editarPerfil));
+        fila.gridy = 3;
+        fila.insets = new java.awt.Insets(0, 0, 0, 0);
+        contenido.add(panelAcciones, fila);
+
+        JScrollPane desplazamiento = new JScrollPane(contenido);
+        desplazamiento.setBorder(BorderFactory.createEmptyBorder());
+        desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        desplazamiento.getViewport().setBackground(FONDO);
+        areaTrabajo.removeAll();
+        areaTrabajo.add(desplazamiento, BorderLayout.CENTER);
+        areaTrabajo.revalidate();
+        areaTrabajo.repaint();
+        return areaTrabajo;
+    }
+
+    private JPanel construirHero() {
+        JPanel hero = new JPanel(new BorderLayout(18, 0)) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D g = (Graphics2D) graphics.create();
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g.setPaint(new GradientPaint(0, 0, new Color(20, 54, 92), getWidth(), getHeight(), new Color(37, 99, 235)));
+                g.fillRoundRect(0, 0, getWidth(), getHeight(), 24, 24);
+                g.dispose();
+            }
+        };
+        hero.setOpaque(false);
+        hero.setBorder(BorderFactory.createEmptyBorder(24, 28, 24, 24));
+        hero.setPreferredSize(new Dimension(700, 210));
+        hero.setMaximumSize(new Dimension(Integer.MAX_VALUE, 230));
+
+        JPanel texto = new JPanel();
+        texto.setOpaque(false);
+        texto.setLayout(new javax.swing.BoxLayout(texto, javax.swing.BoxLayout.Y_AXIS));
+        JLabel sobrelinea = new JLabel("TU PRÓXIMO DESTINO EMPIEZA AQUÍ");
+        sobrelinea.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        sobrelinea.setForeground(new Color(193, 220, 255));
+        JLabel titulo = new JLabel("Viajar empieza con una idea.");
+        titulo.setFont(new Font("Segoe UI", Font.BOLD, 25));
+        titulo.setForeground(Color.WHITE);
+        JLabel descripcion = new JLabel("Encuentra un vuelo y arma un itinerario a tu medida.");
+        descripcion.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        descripcion.setForeground(new Color(226, 238, 255));
+        JButton buscar = new JButton("Explorar vuelos  →");
+        buscar.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        buscar.setForeground(AZUL);
+        buscar.setBackground(Color.WHITE);
+        buscar.setFocusPainted(false);
+        buscar.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        buscar.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        buscar.setAlignmentX(LEFT_ALIGNMENT);
+        buscar.addActionListener(event -> consultarVuelos());
+
+        sobrelinea.setAlignmentX(LEFT_ALIGNMENT);
+        titulo.setAlignmentX(LEFT_ALIGNMENT);
+        descripcion.setAlignmentX(LEFT_ALIGNMENT);
+        texto.add(sobrelinea);
+        texto.add(javax.swing.Box.createVerticalStrut(10));
+        texto.add(titulo);
+        texto.add(javax.swing.Box.createVerticalStrut(6));
+        texto.add(descripcion);
+        texto.add(javax.swing.Box.createVerticalStrut(18));
+        texto.add(buscar);
+        hero.add(texto, BorderLayout.CENTER);
+
+        ImageIcon icono = cargarIcono("/Avion2.png", 132);
+        if (icono != null) {
+            JLabel ilustracion = new JLabel(icono);
+            ilustracion.setHorizontalAlignment(SwingConstants.CENTER);
+            hero.add(ilustracion, BorderLayout.EAST);
+        }
+        return hero;
+    }
+
+    private void ajustarResponsive() {
+        boolean compacto = getWidth() < 980;
+        barraLateral.setPreferredSize(new Dimension(compacto ? 72 : 232, 1));
+        for (BotonNavegacion boton : botonesNavegacion) {
+            boton.setCompacto(compacto);
+        }
+        if (panelAcciones.getComponentCount() > 0) {
+            panelAcciones.setLayout(new GridLayout(0, compacto ? 1 : 2, 14, 14));
+            panelAcciones.revalidate();
+        }
+        getContentPane().revalidate();
+    }
+
+    private void mostrarInicio() {
+        construirDashboard();
+    }
+
+    private void consultarVuelos() {
+        cargarPanel(new ConsultarVuelos());
+    }
+
+    private void reservarVuelo() {
+        borrarDatosReservaIncompleta();
+        try (FileWriter escritor = new FileWriter("vuelosagregados.ser")) {
+            escritor.write("");
+        } catch (IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se pudo preparar la reserva. Intenta de nuevo.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        cargarPanel(new ReservarVuelos());
+    }
+
+    private void pagarBoletos() {
+        agencia.guardarTarjetaActual((TarjetaCredito) null);
+        cargarPanel(new PagoDeBoletos());
+    }
+
+    private void gestionarTarjetas() {
+        cargarPanel(new TarjetasCredito());
+    }
+
+    private void editarPerfil() {
+        cargarPanel(new EditarInformacion());
+    }
 
     private void cargarPanel(JPanel panel) {
-        panel.setSize(940,670);
-        panel.setLocation(0, 0);
-  
-        panPrincipal.removeAll();//Se elimina todo del JFrame principal
-        panPrincipal.add(panel, BorderLayout.CENTER);//
-        panPrincipal.revalidate();//Se recarga el diseño nuevo del JFrame
-        panPrincipal.repaint();//Se hacen visible los cambios
-        cargarUsuarioActualInfo();
-        
+        JScrollPane desplazamiento = new JScrollPane(panel);
+        desplazamiento.setBorder(BorderFactory.createEmptyBorder());
+        desplazamiento.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        desplazamiento.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        areaTrabajo.removeAll();
+        areaTrabajo.add(desplazamiento, BorderLayout.CENTER);
+        areaTrabajo.revalidate();
+        areaTrabajo.repaint();
     }
 
     private void cargarUsuarioActualInfo() {
-       Usuario c1 = new Usuario();
-       
-        c1 = agencia.leerUsuarioActual();
-        txtUsuario.setText("¡Bienvenido, "+c1.getNombre()+" "+c1.getApellido()+"!");
+        Usuario usuario = agencia.leerUsuarioActual();
+        if (usuario == null) {
+            return;
+        }
+        nombreCompleto = ((usuario.getNombre() == null ? "" : usuario.getNombre().trim()) + " "
+                + (usuario.getApellido() == null ? "" : usuario.getApellido().trim())).trim();
+        if (nombreCompleto.isBlank()) {
+            nombreCompleto = "Viajero";
+        }
+        nombreCorto = nombreCompleto.split("\\s+")[0];
+        String[] partes = nombreCompleto.split("\\s+");
+        iniciales = partes.length > 1
+                ? (partes[0].substring(0, 1) + partes[partes.length - 1].substring(0, 1)).toUpperCase()
+                : partes[0].substring(0, 1).toUpperCase();
+
+        tituloBarra.setText("¡Hola, " + nombreCorto + "!");
+        nombreBarra.setText(nombreCompleto);
+        avatarBarra.setText(iniciales);
+        nombreLateral.setText(nombreCorto);
+        avatarLateral.setText(iniciales);
     }
 
-    private void borrarDatosReservaIncompleta(){
-        boolean[][] confirmarAsiento = new boolean[6][15]; // se usa para almacenar un vector que confirma si el asiento del vuelo se tomo en la reserva
-        int[][] usuarioAsientos = new int[6][15];// se usa para almacenar un vector que confirma mediante el uso de la cédula del cliente el asiento del vuelo se tomo en la reserva
+    private void borrarDatosReservaIncompleta() {
+        boolean[][] confirmarAsiento;
+        int[][] usuarioAsientos;
         listaVuelos = agencia.leerVuelosListaDeCompra();
         agencia.leerVuelos();
-        
-        
-        for(int i=0; i<agencia.getVuelos().size(); i++){//este for itera en los vuelos de la lista de vuelos de la empresa
-            
-            for(int j = 0; j<listaVuelos.size(); j++){ // este otro for más interno itera entre los vuelos de la lista de vuelos de compra del usuario
-                
-                if(agencia.getVuelos().get(i).getIdVuelo() == listaVuelos.get(j).getIdVuelo()){ // este condicional verifica si existe el vuelo de la lista de compra con el id en la lista de vuelos de la empresa
-                    
-                    for(int k=0; k<6; k++){//este for es para iterar las columnas de las matrices de confirmacion de asientos
-                        
-                        for(int l=0; l<15; l++){//este for es para iterar las filas de las matrices de confirmacion de asientos
-                            
-                            if(agencia.getVuelos().get(i).getConfirmarAsientoReserva()[k][l] == true){//esta condicional verifica que si en la matriz confirmarAsientoReserva se activo para crear la reserva de ese asiento
-                                
-                                confirmarAsiento = agencia.getVuelos().get(i).getConfirmarAsientoReserva();
-                                usuarioAsientos = agencia.getVuelos().get(i).getUsuariosAsientos();
-                                confirmarAsiento[k][l] = false;
-                                usuarioAsientos[k][l] = -1;
-                                agencia.getVuelos().get(i).setConfirmarAsientoReserva(confirmarAsiento);
-                                agencia.getVuelos().get(i).getAsientos()[k][l].setEstado(0);
-                                agencia.getVuelos().get(i).setUsuariosAsientos(usuarioAsientos);
-                            }
+        if (agencia.getVuelos() == null || listaVuelos == null) {
+            return;
+        }
+
+        for (Vuelo vuelo : agencia.getVuelos()) {
+            for (Vuelo vueloSeleccionado : listaVuelos) {
+                if (vuelo.getIdVuelo() != vueloSeleccionado.getIdVuelo()) {
+                    continue;
+                }
+                confirmarAsiento = vuelo.getConfirmarAsientoReserva();
+                usuarioAsientos = vuelo.getUsuariosAsientos();
+                if (confirmarAsiento == null || usuarioAsientos == null || vuelo.getAsientos() == null) {
+                    continue;
+                }
+                for (int fila = 0; fila < confirmarAsiento.length; fila++) {
+                    for (int columna = 0; columna < confirmarAsiento[fila].length; columna++) {
+                        if (confirmarAsiento[fila][columna]) {
+                            confirmarAsiento[fila][columna] = false;
+                            usuarioAsientos[fila][columna] = -1;
+                            vuelo.getAsientos()[fila][columna].setEstado(0);
                         }
                     }
                 }
+                vuelo.setConfirmarAsientoReserva(confirmarAsiento);
+                vuelo.setUsuariosAsientos(usuarioAsientos);
             }
         }
-        
         agencia.añadirVuelos(agencia.getVuelos());
-        
+    }
+
+    private static ImageIcon cargarIcono(String recurso, int tamaño) {
+        URL url = OpcionesSeleccionarUno.class.getResource(recurso);
+        if (url == null) {
+            return null;
+        }
+        Image imagen = new ImageIcon(url).getImage().getScaledInstance(tamaño, tamaño, Image.SCALE_SMOOTH);
+        return new ImageIcon(imagen);
+    }
+
+    private final class BotonNavegacion extends JButton {
+
+        private final String textoCompleto;
+        private boolean compacto;
+
+        private BotonNavegacion(String texto, ImageIcon icono) {
+            super(texto, icono);
+            textoCompleto = texto;
+            setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            setForeground(new Color(221, 231, 244));
+            setBackground(new Color(17, 37, 64));
+            setHorizontalAlignment(SwingConstants.LEFT);
+            setIconTextGap(13);
+            setFocusPainted(false);
+            setBorderPainted(false);
+            setOpaque(true);
+            setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 8));
+            setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
+            setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+            setToolTipText(texto);
+        }
+
+        private void setCompacto(boolean valor) {
+            compacto = valor;
+            setText(compacto ? "" : textoCompleto);
+            setHorizontalAlignment(compacto ? SwingConstants.CENTER : SwingConstants.LEFT);
+            setBorder(BorderFactory.createEmptyBorder(10, compacto ? 6 : 12, 10, compacto ? 6 : 8));
+            setPreferredSize(new Dimension(compacto ? 48 : 204, 46));
+        }
+    }
+
+    private static final class TarjetaAccion extends JButton {
+
+        private TarjetaAccion(String titulo, String descripcion, String recurso, Runnable accion) {
+            super("<html><div style='width:230px'><b style='font-size:14px;color:#1d2840'>" + titulo
+                    + "</b><br><span style='color:#67778d'>" + descripcion
+                    + "</span><br><br><span style='color:#2563eb'><b>Abrir  →</b></span></div></html>",
+                    cargarIcono(recurso, 30));
+            setHorizontalAlignment(SwingConstants.LEFT);
+            setVerticalAlignment(SwingConstants.CENTER);
+            setIconTextGap(16);
+            setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            setForeground(TINTA);
+            setBackground(Color.WHITE);
+            setOpaque(true);
+            setFocusPainted(false);
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(226, 232, 241), 1, true),
+                    BorderFactory.createEmptyBorder(18, 18, 18, 18)));
+            setPreferredSize(new Dimension(330, 126));
+            setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+            setToolTipText(titulo + ": " + descripcion);
+            addActionListener(event -> accion.run());
+            addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseEntered(java.awt.event.MouseEvent event) {
+                    setBackground(new Color(249, 251, 255));
+                    repaint();
+                }
+
+                @Override
+                public void mouseExited(java.awt.event.MouseEvent event) {
+                    setBackground(Color.WHITE);
+                    repaint();
+                }
+            });
+        }
+    }
+
+    private static final class PanelDesplazable extends JPanel implements Scrollable {
+
+        private PanelDesplazable() {
+            super(new java.awt.GridBagLayout());
+        }
+
+        @Override
+        public Dimension getPreferredScrollableViewportSize() {
+            return new Dimension(760, 640);
+        }
+
+        @Override
+        public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return 24;
+        }
+
+        @Override
+        public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return Math.max(24, visibleRect.height - 24);
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportWidth() {
+            return true;
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportHeight() {
+            return false;
+        }
     }
 }

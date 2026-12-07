@@ -194,14 +194,14 @@ public class SeleccionarTarjeta extends javax.swing.JFrame {
         };
         
         //Establecemos los nombres de las columnas
-        String titulos[] = {"Número Tarjeta","Fecha Vencimiento","Código Seguridad"};
+        String titulos[] = {"Tarjeta","Vencimiento"};
         tabla.setColumnIdentifiers(titulos);
         
 
        if(usuarioActual.getTarjetasCredito()!=null){//Si existe algun vuelo se envian sus datos a la tabla
            for(TarjetaCredito v: usuarioActual.getTarjetasCredito()){
                String fechaVencimiento = formato.format(v.getFechaVencimiento());
-               Object[] objeto = {v.getNumeroTarjeta(), fechaVencimiento, v.getCodigoSeguridad()};
+               Object[] objeto = {v.getNumeroTarjeta(), fechaVencimiento};
                System.out.println(v.toString());
                tabla.addRow(objeto);//Se añade la informacion al modelos de la tabla
            }
@@ -212,7 +212,15 @@ public class SeleccionarTarjeta extends javax.swing.JFrame {
            tblTarjetas.setRowHeight(30);
            tblTarjetas.setAutoResizeMode(AUTO_RESIZE_ALL_COLUMNS);
            tblTarjetas.setShowVerticalLines(false);
-           tblTarjetas.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
+           tblTarjetas.setModel(tabla);
+           tblTarjetas.getColumnModel().getColumn(0).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+               @Override protected void setValue(Object valor) {
+                   String numero = String.valueOf(valor);
+                   setText("••••  " + numero.substring(Math.max(0, numero.length()-4)));
+                   setIcon(new IconoViaje("tarjeta",18,false));
+                   setIconTextGap(10);
+               }
+           });//Se asigna el modelo de la tabla con todo la informacion
        }
     }
     

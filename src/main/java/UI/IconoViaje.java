@@ -18,6 +18,11 @@ record IconoViaje(String nombre, int lado, boolean oscuro) implements Icon {
             g.setColor(oscuro ? new Color(206,244,240) : new Color(0,103,113));
             g.setStroke(new BasicStroke(1.8f,BasicStroke.CAP_ROUND,BasicStroke.JOIN_ROUND));
             switch (nombre) {
+                case "regresar" -> { linea(g,10,5,3,12,10,19); linea(g,4,12,21,12); }
+                case "salir" -> {
+                    linea(g,11,3,4,3,4,21,11,21);
+                    linea(g,10,12,22,12); linea(g,17,7,22,12,17,17);
+                }
                 case "inicio" -> {
                     linea(g,2,11,12,3,22,11);
                     linea(g,5,10,5,21,10,21,10,15,14,15,14,21,19,21,19,10);

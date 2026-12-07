@@ -451,7 +451,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
         }
         
         txtFecha.setText(formato.format(agencia.getBoletos().get(indiceBoleto).getFechaCompra()));
-        txtPrecio.setText(String.valueOf(agencia.getBoletos().get(indiceBoleto).getPrecioTotal()));
+        txtPrecio.setText(Importes.mostrar(agencia.getBoletos().get(indiceBoleto).getPrecioTotal()));
         if(agencia.getReservas().get(indice).getEstado() == 1){
             txtEstado.setText("Pagado");
         }else{
@@ -543,6 +543,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
                tabla.addRow(objeto);
            }
            tblReservas.setModel(tabla);
+           Importes.formatearColumnas(tblReservas);
            tblReservas.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblReservas.getTableHeader().setOpaque(false);
            tblReservas.getTableHeader().setBackground(new Color(37,99,235));
@@ -596,6 +597,7 @@ public class PagoDeBoletos extends javax.swing.JPanel {
                tabla.addRow(objeto);
            }
            tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
        }
     
     }

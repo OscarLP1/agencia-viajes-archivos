@@ -116,7 +116,7 @@ public class Tarjetas extends javax.swing.JFrame {
         txtNumeroTarjeta.setPreferredSize(new java.awt.Dimension(60, 30));
 
         cmbMes.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "5", "6", "7", "8", "9", "10", "11", "12" }));
+        cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" }));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);

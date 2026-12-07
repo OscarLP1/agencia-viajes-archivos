@@ -518,9 +518,8 @@ public class ConsultarVuelos extends javax.swing.JPanel {
                tabla.addRow(objeto);//Se añade la informacion al modelos de la tabla
            }
            
-           tblVuelos.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
            tblVuelos.setModel(tabla);
-           tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
            tblVuelos.getTableHeader().setBackground(new Color(37,99,235));
@@ -583,9 +582,8 @@ public class ConsultarVuelos extends javax.swing.JPanel {
                }
            }
            
-           tblVuelos.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
            tblVuelos.setModel(tabla);
-           tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
            tblVuelos.getTableHeader().setBackground(new Color(37,99,235));
@@ -629,9 +627,8 @@ public class ConsultarVuelos extends javax.swing.JPanel {
                 }
            }
            
-           tblVuelos.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
            tblVuelos.setModel(tabla);
-           tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
            tblVuelos.getTableHeader().setBackground(new Color(37,99,235));

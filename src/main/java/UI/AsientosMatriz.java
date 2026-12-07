@@ -612,7 +612,7 @@ public class AsientosMatriz extends javax.swing.JFrame {
                 double precio =asiento[columna][fila].getPrecio();
                 txtAsiento.setText(""+id);
                 txtTipoAsiento.setText(tipoAsiento);
-                txtPrecio.setText(String.valueOf(precio));
+                txtPrecio.setText(Importes.mostrar(precio));
                 
             }
         };

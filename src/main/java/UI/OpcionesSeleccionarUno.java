@@ -149,11 +149,13 @@ public class OpcionesSeleccionarUno extends JFrame {
         pie.add(avatarLateral, BorderLayout.WEST);
         pie.add(nombreLateral, BorderLayout.CENTER);
 
-        JButton salir = new JButton("Cerrar sesión");
+        JButton salir = new JButton("Cerrar sesión", new IconoViaje("salir",20,true));
         salir.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         salir.setForeground(new Color(205, 218, 235));
         salir.setHorizontalAlignment(SwingConstants.LEFT);
         salir.setBorder(BorderFactory.createEmptyBorder(12, 2, 2, 2));
+        salir.getAccessibleContext().setAccessibleName("Cerrar sesión");
+        salir.setIconTextGap(10);
         salir.setContentAreaFilled(false);
         salir.setFocusPainted(false);
         salir.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
@@ -171,7 +173,8 @@ public class OpcionesSeleccionarUno extends JFrame {
                 subtituloMarca.setVisible(!estrecha);
                 seccion.setVisible(!estrecha);
                 pie.setVisible(!estrecha);
-                salir.setText(estrecha ? "Salir" : "Cerrar sesión");
+                salir.setText(estrecha ? "" : "Cerrar sesión");
+                salir.setHorizontalAlignment(estrecha ? SwingConstants.CENTER : SwingConstants.LEFT);
             }
         });
         barraLateral.add(pieCompleto, BorderLayout.SOUTH);
@@ -418,11 +421,14 @@ public class OpcionesSeleccionarUno extends JFrame {
         textos.add(ayuda);
         cabecera.add(textos, BorderLayout.CENTER);
 
-        JButton volver = new JButton("←  Panel");
+        JButton volver = new JButton("Regresar", new IconoViaje("regresar",18,false));
         volver.putClientProperty("secundario", true);
         volver.setFont(new Font("Segoe UI", Font.BOLD, 12));
         volver.setForeground(AZUL);
         volver.setBackground(Color.WHITE);
+        volver.setIconTextGap(8);
+        volver.setContentAreaFilled(false);
+        volver.setToolTipText("Regresar al inicio");
         volver.setFocusPainted(false);
         volver.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
         volver.setBorder(BorderFactory.createCompoundBorder(

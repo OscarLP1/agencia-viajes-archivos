@@ -42,6 +42,7 @@ import logica.Vuelo;
 
 
 public class ReservarVuelos extends javax.swing.JPanel {
+    private double totalReserva;
 
     //Declaración de atributos necesarios para la correcta ejecución del programa
     int recargar =0;
@@ -176,7 +177,7 @@ public class ReservarVuelos extends javax.swing.JPanel {
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 91, -1, -1));
 
         txtPrecioAsientos.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        txtPrecioAsientos.setText("0");
+        txtPrecioAsientos.setText(Importes.mostrar(0));
         jPanel3.add(txtPrecioAsientos, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 91, 50, -1));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -184,7 +185,7 @@ public class ReservarVuelos extends javax.swing.JPanel {
         jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 120, -1, -1));
 
         txtPrecioVuelos.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        txtPrecioVuelos.setText("0");
+        txtPrecioVuelos.setText(Importes.mostrar(0));
         jPanel3.add(txtPrecioVuelos, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 120, 50, -1));
 
         btnRevisarAsientos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/button (22).png"))); // NOI18N
@@ -225,7 +226,7 @@ public class ReservarVuelos extends javax.swing.JPanel {
         jPanel3.add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 200, -1));
 
         txtTotalNeto.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        txtTotalNeto.setText("0");
+        txtTotalNeto.setText(Importes.mostrar(0));
         jPanel3.add(txtTotalNeto, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 149, 50, -1));
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 220, 240, 440));
@@ -441,7 +442,7 @@ public class ReservarVuelos extends javax.swing.JPanel {
         //Este bloque de código asigna la información al objeto de tipo reserva
         reserva.setNumeroPasajeros(contadorPersonas);
         reserva.setFechaReservacion(fecha);
-        reserva.setPrecioTotal(Double.parseDouble(txtTotalNeto.getText()));
+        reserva.setPrecioTotal(totalReserva);
         reserva.setCedulaCliente(u1.getCedula());
         reserva.setEstado(0);
 
@@ -847,7 +848,7 @@ public class ReservarVuelos extends javax.swing.JPanel {
                tabla.addRow(objeto);
            }
            tblVuelos.setModel(tabla);
-           tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
            tblVuelos.getTableHeader().setBackground(new Color(37,99,235));
@@ -880,7 +881,7 @@ public class ReservarVuelos extends javax.swing.JPanel {
             for(int i=0; i<listaVuelos.size(); i++){
                 acumulado+=listaVuelos.get(i).getPrecio();
                 }
-            String precio = String.valueOf(acumulado);
+            String precio = Importes.mostrar(acumulado);
             txtPrecioVuelos.setText(precio);
         }
 
@@ -897,12 +898,12 @@ public class ReservarVuelos extends javax.swing.JPanel {
             
         }
 
-        txtPrecioAsientos.setText(String.valueOf(acumuladoAsientos));
-        double total = Double.parseDouble(txtPrecioAsientos.getText())+Double.parseDouble(txtPrecioVuelos.getText());
-        txtTotalNeto.setText(String.valueOf(total));
+        txtPrecioAsientos.setText(Importes.mostrar(acumuladoAsientos));
+        totalReserva = acumuladoAsientos + acumulado;
+        txtTotalNeto.setText(Importes.mostrar(totalReserva));
         
         
-        if(Double.parseDouble(txtTotalNeto.getText()) > 0){
+        if(totalReserva > 0){
             btnReservar.setEnabled(true);
             btnCancelar.setEnabled(true);
         }else{
@@ -1007,9 +1008,8 @@ public class ReservarVuelos extends javax.swing.JPanel {
                }
            }
            
-           tblVuelos.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
            tblVuelos.setModel(tabla);
-           tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
            tblVuelos.getTableHeader().setBackground(new Color(37,99,235));
@@ -1056,9 +1056,8 @@ public class ReservarVuelos extends javax.swing.JPanel {
                 }
            }
            
-           tblVuelos.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
            tblVuelos.setModel(tabla);
-           tblVuelos.setModel(tabla);
+           Importes.formatearColumnas(tblVuelos);
            tblVuelos.getTableHeader().setFont(new Font("Myanmar", Font.BOLD, 12));
            tblVuelos.getTableHeader().setOpaque(false);
            tblVuelos.getTableHeader().setBackground(new Color(37,99,235));

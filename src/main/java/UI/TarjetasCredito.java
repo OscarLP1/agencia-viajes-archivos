@@ -36,12 +36,23 @@ public class TarjetasCredito extends javax.swing.JPanel {
     public TarjetasCredito() {
         agencia = new AgenciaDeViajes();
         initComponents();
-        Formulario vista = new Formulario(this);
-        vista.titulo("Nueva tarjeta");
-        vista.grupo("Número de tarjeta/Mes de vencimiento/Año de vencimiento/Código de seguridad",txtNumeroTarjeta,cmbMes,txtAño,txtCodigoSeguridad);
-        vista.grupo("Guardar tarjeta/Limpiar",btnAñadir,jButton2);
-        vista.tabla("Tarjetas guardadas",jScrollPane1);
-        vista.grupo("Eliminar tarjeta",btnEliminarTarjeta);
+        removeAll();
+        setLayout(new java.awt.BorderLayout());
+        setPreferredSize(null);
+        javax.swing.JTabbedPane pestañas = new javax.swing.JTabbedPane();
+        javax.swing.JPanel guardadas = new javax.swing.JPanel();
+        Formulario lista = new Formulario(guardadas);
+        lista.tabla("Mis tarjetas",jScrollPane1);
+        lista.grupo("Eliminar tarjeta",btnEliminarTarjeta);
+        javax.swing.JPanel alta = new javax.swing.JPanel();
+        Formulario formulario = new Formulario(alta);
+        formulario.grupo("Número de tarjeta",txtNumeroTarjeta);
+        formulario.grupo("Mes de vencimiento/Año (AA)/Código de seguridad",cmbMes,txtAño,txtCodigoSeguridad);
+        formulario.grupo("Guardar tarjeta/Limpiar",btnAñadir,jButton2);
+        formulario.espacio();
+        pestañas.addTab("Guardadas",new IconoViaje("tarjeta",18,false),guardadas);
+        pestañas.addTab("Añadir tarjeta",alta);
+        add(pestañas);
         AbstractDocument document3 = (AbstractDocument) txtNumeroTarjeta.getDocument();
         document3.setDocumentFilter(new OnlyNumbersDocumentFilter());
         btnEliminarTarjeta.setEnabled(false);
@@ -141,7 +152,7 @@ public class TarjetasCredito extends javax.swing.JPanel {
         jLabel4.setText("Fecha de Vencimiento");
 
         cmbMes.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "5", "6", "7", "8", "9", "10", "11", "12" }));
+        cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" }));
 
         txtAño.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
@@ -480,14 +491,14 @@ private void cargarTabla() {
         };
         
         //Establecemos los nombres de las columnas
-        String titulos[] = {"Número Tarjeta","Fecha Vencimiento","Código Seguridad"};
+        String titulos[] = {"Tarjeta","Vencimiento"};
         tabla.setColumnIdentifiers(titulos);
         
 
        if(usuarioActual.getTarjetasCredito()!=null){//Si existe algun vuelo se envian sus datos a la tabla
            for(TarjetaCredito v: usuarioActual.getTarjetasCredito()){
                String fechaVencimiento = formato.format(v.getFechaVencimiento());
-               Object[] objeto = {v.getNumeroTarjeta(), fechaVencimiento, v.getCodigoSeguridad()};
+               Object[] objeto = {v.getNumeroTarjeta(), fechaVencimiento};
                System.out.println(v.toString());
                tabla.addRow(objeto);//Se añade la informacion al modelos de la tabla
            }
@@ -498,7 +509,15 @@ private void cargarTabla() {
            tblTarjetas.setRowHeight(30);
            tblTarjetas.setAutoResizeMode(AUTO_RESIZE_ALL_COLUMNS);
            tblTarjetas.setShowVerticalLines(false);
-           tblTarjetas.setModel(tabla);//Se asigna el modelo de la tabla con todo la informacion
+           tblTarjetas.setModel(tabla);
+           tblTarjetas.getColumnModel().getColumn(0).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+               @Override protected void setValue(Object valor) {
+                   String numero = String.valueOf(valor);
+                   setText("••••  " + numero.substring(Math.max(0, numero.length()-4)));
+                   setIcon(new IconoViaje("tarjeta",18,false));
+                   setIconTextGap(10);
+               }
+           });//Se asigna el modelo de la tabla con todo la informacion
        }
     }
 }
